@@ -1,194 +1,217 @@
 ---
+// Reveal navigation: a compact panel at the top that unfolds into a numbered,
+// vertical list. Behaviour modelled on a Framer component Ricardo picked
+// (mattoel.com "Reveal Navigations"); rebuilt here in plain HTML/CSS/JS.
 const linkedin = 'https://www.linkedin.com/in/ricardovilardi/';
+const links = [
+  { label: 'Work', href: '/#work' },
+  { label: 'About', href: '/#about' },
+  { label: 'LinkedIn', href: linkedin, rel: 'me noopener' },
+  { label: "Let's talk", href: '/#contact' },
+];
 ---
-<header class="site-header" data-header>
-  <nav class="nav" aria-label="Main">
-    <div class="nav__group nav__group--left">
-      <a class="nav__name" href="/">Ricardo Vilardi</a>
-      <ul class="nav__links nav__links--wide">
-        <li><a href="/#work">Work</a></li>
-        <li><a href="/#about">About</a></li>
-      </ul>
-    </div>
-    <div class="nav__group nav__group--right">
-      <ul class="nav__links nav__links--wide">
-        <li><a href={linkedin} rel="me noopener">LinkedIn</a></li>
-      </ul>
-      <a class="button nav__cta" href="/#contact">Let's talk</a>
+<header class="site-header">
+  <nav class="rnav" aria-label="Main" data-rnav>
+    <div class="rnav__bar">
+      <a class="rnav__name" href="/">Ricardo Vilardi</a>
       <button
-        class="nav__toggle"
+        class="rnav__toggle"
         type="button"
         aria-expanded="false"
-        aria-controls="nav-menu"
-        data-nav-toggle
+        aria-controls="rnav-list"
+        aria-label="Open navigation"
+        data-rnav-toggle
       >
-        <span class="visually-hidden">Menu</span>
-        <span class="nav__toggle-bars" aria-hidden="true"></span>
+        <span class="rnav__line rnav__line--top" aria-hidden="true"></span>
+        <span class="rnav__line rnav__line--bottom" aria-hidden="true"></span>
       </button>
     </div>
-    <ul class="nav__menu" id="nav-menu" hidden data-nav-menu>
-      <li><a href="/#work">Work</a></li>
-      <li><a href="/#about">About</a></li>
-      <li><a href={linkedin} rel="me noopener">LinkedIn</a></li>
-    </ul>
+    <div class="rnav__drawer" data-rnav-drawer inert>
+      <ol class="rnav__list" id="rnav-list" data-rnav-list>
+        {links.map((l, i) => (
+          <li class="rnav__item" style={`--i: ${i}`}>
+            <a class="rnav__link" href={l.href} rel={l.rel}>
+              <span class="rnav__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="rnav__label">{l.label}</span>
+              <span class="rnav__arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
   </nav>
 </header>
 
 <script>
-  const header = document.querySelector<HTMLElement>('[data-header]');
-  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
-  const menu = document.querySelector<HTMLElement>('[data-nav-menu]');
+  const nav = document.querySelector<HTMLElement>('[data-rnav]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-rnav-toggle]');
+  const drawer = document.querySelector<HTMLElement>('[data-rnav-drawer]');
+  const list = document.querySelector<HTMLElement>('[data-rnav-list]');
 
-  // Panels get a little more solid once the page has scrolled under them.
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  // Small screens: Work, About and LinkedIn move into a menu.
+  const isOpen = () => nav?.dataset.open === 'true';
   const setOpen = (open: boolean) => {
-    if (!toggle || !menu) return;
+    if (!nav || !toggle || !drawer) return;
+    nav.dataset.open = String(open);
     toggle.setAttribute('aria-expanded', String(open));
-    menu.hidden = !open;
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    drawer.inert = !open;
+    if (open && list) list.scrollTop = 0; // reopening starts at the top
   };
-  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  menu?.addEventListener('click', (e) => {
+
+  toggle?.addEventListener('click', () => setOpen(!isOpen()));
+  // A link closes the menu (same-page anchors would otherwise leave it open).
+  list?.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('a')) setOpen(false);
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+    if (e.key === 'Escape' && isOpen()) {
       setOpen(false);
-      toggle.focus();
+      toggle?.focus();
     }
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (isOpen() && nav && !nav.contains(e.target as Node)) setOpen(false);
   });
 </script>
 
 <style>
-  /* Floating top nav: two frosted panels pinned to the top corners. */
   .site-header {
-    --nav-panel: rgb(255 255 255 / 0.86);
-    --nav-edge: rgb(255 255 255 / 0.8);
     position: fixed;
-    inset: 0 0 auto;
+    inset: 16px 0 auto;
     z-index: 30;
-    padding: 16px var(--gutter) 0;
+    padding-inline: var(--gutter);
     pointer-events: none;
   }
-  .site-header.is-scrolled {
-    --nav-panel: rgb(242 242 240 / 0.9);
-    --nav-edge: rgb(255 255 255 / 0.55);
-  }
-  .nav {
-    position: relative;
-    max-width: var(--max);
-    margin-inline: auto;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .nav__group,
-  .nav__menu {
+  .rnav {
     pointer-events: auto;
-    display: flex;
-    align-items: center;
-    gap: 4px 24px;
-    padding: 6px 8px 6px 20px;
-    background: var(--nav-panel);
-    backdrop-filter: blur(18px) saturate(1.6);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
-    border-radius: 16px;
+    width: min(100%, 480px);
+    margin-inline: auto;
+    background: var(--bg);
+    border-radius: 20px;
     box-shadow:
-      inset 0 0 0 1px var(--nav-edge),
-      0 1px 2px rgb(17 18 20 / 0.04),
-      0 10px 28px -14px rgb(17 18 20 / 0.18);
-  }
-  .nav__group--left { padding-right: 20px; }
-  .nav__group--right { padding-left: 16px; }
-  @supports not (backdrop-filter: blur(1px)) {
-    .nav__group, .nav__menu { background: var(--bg); }
+      inset 0 0 0 1px rgb(17 18 20 / 0.05),
+      0 4px 10px -4px rgb(17 18 20 / 0.08),
+      0 28px 70px -28px rgb(17 18 20 / 0.22);
+    overflow: hidden;
   }
 
-  .nav__name {
+  .rnav__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 8px 8px 20px;
+  }
+  .rnav__name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-size: var(--small);
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--ink);
     text-decoration: none;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    margin-right: 12px;
   }
-  .nav__links { list-style: none; display: flex; align-items: center; gap: 4px 24px; }
-  .nav a:not(.button):not(.nav__name) {
-    display: inline-flex;
+
+  /* Toggle: dark circle, two lines that cross into an X without resizing. */
+  .rnav__toggle {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--on-dark);
+    cursor: pointer;
+  }
+  .rnav__toggle:hover { background: var(--accent); }
+  .rnav__line {
+    position: absolute;
+    left: 15px;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .rnav__line--top { top: 20px; }
+  .rnav__line--bottom { top: 26px; }
+  [data-open='true'] .rnav__line--top { top: 23px; rotate: 45deg; }
+  [data-open='true'] .rnav__line--bottom { top: 23px; rotate: -45deg; }
+
+  /* Drawer: grows from 0 to its content height. */
+  .rnav__drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+  [data-open='true'] .rnav__drawer { grid-template-rows: 1fr; visibility: visible; }
+  .rnav__list {
+    min-height: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0 12px;
+    /* On short screens the list scrolls inside the panel; the bar stays put. */
+    max-height: calc(100dvh - 16px - 64px - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  [data-open='true'] .rnav__list { padding-bottom: 12px; }
+
+  .rnav__item + .rnav__item { border-top: 1px solid var(--line); }
+  .rnav__link {
+    display: flex;
     align-items: center;
-    min-height: 44px;
-    color: var(--ink-2);
-    font-size: var(--small);
+    gap: 14px;
+    min-height: 76px;
+    padding: 0 16px;
+    border-radius: 12px;
+    color: var(--ink);
     text-decoration: none;
   }
-  .nav a:not(.button):hover { opacity: 0.6; }
-  .nav__cta { padding-inline: 16px; }
-
-  /* Menu toggle: only on small screens */
-  .nav__toggle {
-    display: none;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: var(--radius-button);
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
+  .rnav__link:hover { background: var(--tint); }
+  .rnav__index {
+    width: 1.6em;
+    font-size: var(--caption);
+    font-weight: 500;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .rnav__label {
+    flex: 1;
+    font-family: var(--font-display);
+    font-size: var(--h3);
+    line-height: 1;
+  }
+  .rnav__arrow {
+    display: grid;
     place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    rotate: -45deg;
   }
-  .nav__toggle-bars,
-  .nav__toggle-bars::before,
-  .nav__toggle-bars::after {
-    display: block;
-    width: 18px;
-    height: 1.5px;
-    background: currentColor;
-    border-radius: 2px;
-  }
-  .nav__toggle-bars { position: relative; }
-  .nav__toggle-bars::before,
-  .nav__toggle-bars::after { content: ''; position: absolute; left: 0; }
-  .nav__toggle-bars::before { top: -5px; }
-  .nav__toggle-bars::after { top: 5px; }
-  .nav__toggle[aria-expanded='true'] .nav__toggle-bars { background: transparent; }
-  .nav__toggle[aria-expanded='true'] .nav__toggle-bars::before { top: 0; rotate: 45deg; }
-  .nav__toggle[aria-expanded='true'] .nav__toggle-bars::after { top: 0; rotate: -45deg; }
-
-  .nav__menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    left: 0;
-    list-style: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 8px 20px;
-  }
-  .nav__menu { background: rgb(255 255 255 / 0.97); }
-  .nav__menu[hidden] { display: none; }
-  .nav__menu li + li { border-top: 1px solid var(--line); }
-
-  @media (max-width: 719px) {
-    .nav__links--wide { display: none; }
-    .nav__toggle { display: grid; }
-    .nav__group--right { gap: 4px; padding-left: 8px; }
-    .nav__group--left { padding-right: 12px; padding-left: 16px; }
-    .nav__name { margin-right: 0; }
-  }
-  @media (min-width: 720px) {
-    .nav__menu { display: none !important; }
-  }
+  .rnav__link:hover .rnav__arrow { rotate: 0deg; border-color: var(--ink-2); }
 
   @media (prefers-reduced-motion: no-preference) {
-    .nav__group, .nav__menu { transition: background-color 600ms var(--ease), box-shadow 600ms var(--ease); }
-    .nav__toggle-bars::before, .nav__toggle-bars::after { transition: rotate 300ms var(--ease), top 300ms var(--ease); }
+    .rnav__drawer { transition: grid-template-rows 600ms var(--ease), visibility 0s linear 600ms; }
+    [data-open='true'] .rnav__drawer { transition: grid-template-rows 600ms var(--ease), visibility 0s; }
+    .rnav__line { transition: rotate 400ms var(--ease), top 400ms var(--ease); }
+    .rnav__toggle { transition: background-color 300ms var(--ease); }
+    .rnav__link { transition: background-color 300ms var(--ease); }
+    .rnav__arrow { transition: rotate 400ms var(--ease), border-color 300ms var(--ease); }
+
+    /* Links arrive one after another. */
+    .rnav__item { opacity: 0; translate: 0 10px; transition: opacity 200ms var(--ease), translate 200ms var(--ease); }
+    [data-open='true'] .rnav__item {
+      opacity: 1;
+      translate: 0 0;
+      transition: opacity 500ms var(--ease), translate 500ms var(--ease);
+      transition-delay: calc(120ms + var(--i) * 60ms);
+    }
   }
 </style>
