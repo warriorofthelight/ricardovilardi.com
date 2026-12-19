@@ -15,6 +15,16 @@
   --on-dark-2: #C8C9CD;    /* body on dark */
   --on-dark-muted: #9C9EA5;
   --accent-on-dark: #9DB0FF;
+  --ink-fixed: #111214;    /* near-black that does not flip in dark mode */
+
+  /* surfaces and controls (these flip in dark mode) */
+  --surface-raised: #FFFFFF;  /* nav, cards on tint, diagram steps */
+  --surface-dark: #111214;    /* dark bands, dark panels, footer */
+  --on-accent: #FFFFFF;       /* text on an accent background */
+  --button-bg: #111214;       /* primary buttons, menu button */
+  --button-fg: #FFFFFF;
+  --nav-edge: rgb(17 18 20 / 0.05);
+  --nav-name: clamp(20px, 5vw, 24px);  /* serif name in the nav */
 
   /* ADDED (needs Ricardo's OK): red for visible bracketed placeholders.
      #B3261E on #FDECEA is ~6:1. Dev-only styling; must be gone before sharing widely. */
@@ -62,4 +72,44 @@
 
 @media (max-width: 599px) {
   :root { --section: 72px; }
+}
+
+/* Dark mode. The head script sets data-theme from the saved choice or the
+   system setting before first paint; the media query covers no-JS visits. */
+:root { color-scheme: light; }
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --ink: #EDEDEA;          /* text */
+    --ink-2: #C4C5C9;
+    --muted: #9EA0A7;
+    --line: #2C2D31;
+    --bg: #0F1012;
+    --tint: #1A1B1E;
+    --surface-raised: #222327;
+    --surface-dark: #1C1D21;
+    --accent: #9DB0FF;       /* the light accent keeps 4.5:1+ on dark */
+    --accent-hover: #C3CEFF;
+    --on-accent: #111214;
+    --button-bg: #EDEDEA;
+    --button-fg: #111214;
+    --nav-edge: rgb(255 255 255 / 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+      color-scheme: dark;
+      --ink: #EDEDEA;          /* text */
+      --ink-2: #C4C5C9;
+      --muted: #9EA0A7;
+      --line: #2C2D31;
+      --bg: #0F1012;
+      --tint: #1A1B1E;
+      --surface-raised: #222327;
+      --surface-dark: #1C1D21;
+      --accent: #9DB0FF;       /* the light accent keeps 4.5:1+ on dark */
+      --accent-hover: #C3CEFF;
+      --on-accent: #111214;
+      --button-bg: #EDEDEA;
+      --button-fg: #111214;
+      --nav-edge: rgb(255 255 255 / 0.08);
+  }
 }

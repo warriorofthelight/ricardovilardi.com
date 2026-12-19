@@ -14,7 +14,7 @@ This site is also evidence that Ricardo builds what he designs. Ricardo makes th
 - Case studies are **MDX** in an Astro content collection: `src/content/work/*.mdx`.
 - Hosting: **Cloudflare Pages**, connected to a private GitHub repo. Push to `main` deploys production; every other branch gets a preview URL.
 - Password protection: a **Cloudflare Pages Function** (see "Locked pages").
-- Fonts: Google Fonts, Instrument Serif (400: headings and key figures) and Inter (400, 500, 600), `display=swap`.
+- Fonts: Google Fonts, Instrument Serif (400: headings, key figures, nav name) and Inter (400, 500, 600), `display=swap`.
 
 Keep dependencies minimal. Before adding a package, say why and wait for a yes.
 
@@ -47,6 +47,12 @@ Restyled 2026-12-19 on Ricardo's request: a quieter, neutral system that takes i
   --on-dark-2: #C8C9CD;    /* body on dark */
   --on-dark-muted: #9C9EA5;
   --accent-on-dark: #9DB0FF;
+  --ink-fixed: #111214;    /* near-black that never flips */
+  --surface-raised: #FFFFFF; /* nav, cards on tint, diagram steps */
+  --surface-dark: #111214; /* dark bands, dark panels, footer */
+  --on-accent: #FFFFFF;
+  --button-bg: #111214;
+  --button-fg: #FFFFFF;
   --placeholder: #B3261E;  /* red [BRACKETED] placeholders, dev only */
   --placeholder-bg: #FDECEA;
 
@@ -76,6 +82,12 @@ Restyled 2026-12-19 on Ricardo's request: a quieter, neutral system that takes i
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --shadow-media: 0 24px 48px -24px rgb(17 18 20 / 0.28);
 }
+
+/* Dark mode: [data-theme='dark'] (and prefers-color-scheme when no JS) */
+  --ink: #EDEDEA;  --ink-2: #C4C5C9;  --muted: #9EA0A7;  --line: #2C2D31;
+  --bg: #0F1012;   --tint: #1A1B1E;   --surface-raised: #222327;  --surface-dark: #1C1D21;
+  --accent: #9DB0FF;  --accent-hover: #C3CEFF;  --on-accent: #111214;
+  --button-bg: #EDEDEA;  --button-fg: #111214;
 ```
 
 Rules:
@@ -84,6 +96,8 @@ Rules:
 - Mostly white bands with lots of air; screenshots sit in `--tint` panels (`--radius-panel`), inset from the top and bleeding off the bottom edge. Work rows are split 5/7 and alternate sides. The contact band and next-case band are `--ink` with rounded top corners. Content sits in a `--max` container.
 - Primary buttons are `--ink` with `--radius-button`; hover goes to `--accent`. Motion is slow and soft (`--ease`, 300–900ms) and off under `prefers-reduced-motion`.
 - Nav: "reveal" navigation, chosen by Ricardo on 2026-12-19 (modelled on mattoel.com's free Framer component "Reveal Navigations", rebuilt in plain Astro/CSS/JS, no Framer code). A fixed white panel, max 480px, centred at the top: name + a dark round menu button. The button opens a numbered list (01 Work, 02 About, 03 LinkedIn, 04 Let's talk) in `--font-display`, with hairlines, a `--tint` hover row and arrows that turn on hover. Links arrive staggered; Escape, outside click or a link closes it; the list scrolls inside the panel on short screens; no motion under reduced motion. Same on every screen size.
+- Light and dark mode (Ricardo, 2026-12-19). Default follows the system setting; the nav's sun/moon button overrides it and the choice is saved in `localStorage`. An inline script in `<head>` sets `data-theme` before first paint (no flash). In dark mode the accent becomes `#9DB0FF` (the blue #2B45E8 fails contrast on dark). Use the surface/button tokens, never `--ink` as a background, so components flip correctly. Every text pair passes 4.5:1 in both modes.
+- Nav name "Ricardo Vilardi" is set in `--font-display` at `--nav-name`. Order in the nav: photo, name … sun/moon toggle, menu button (both 48px rounded squares, nested radius).
 - Nested corners (Ricardo, 2026-12-19; tokens in `tokens.css`). When a shape sits inside another rounded shape:
   1. Share the centre: inner radius = outer radius − the distance between the two edges.
   2. Count the border: that distance includes the outer element's border.

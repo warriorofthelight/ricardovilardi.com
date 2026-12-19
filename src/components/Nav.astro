@@ -19,6 +19,11 @@ const links = [
         <Image class="rnav__avatar" src={avatar} alt="" width={48} height={48} densities={[1, 2]} format="webp" loading="eager" />
         <span>Ricardo Vilardi</span>
       </a>
+      <div class="rnav__actions">
+      <button class="rnav__theme" type="button" aria-label="Switch to dark mode" data-theme-toggle>
+        <svg class="rnav__icon rnav__icon--moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="rnav__icon rnav__icon--sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+      </button>
       <button
         class="rnav__toggle"
         type="button"
@@ -30,6 +35,7 @@ const links = [
         <span class="rnav__line rnav__line--top" aria-hidden="true"></span>
         <span class="rnav__line rnav__line--bottom" aria-hidden="true"></span>
       </button>
+      </div>
     </div>
     <div class="rnav__drawer" data-rnav-drawer inert>
       <ol class="rnav__list" id="rnav-list" data-rnav-list>
@@ -76,6 +82,29 @@ const links = [
       toggle?.focus();
     }
   });
+  // Light / dark. The head script already set data-theme before paint.
+  const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+  const syncThemeLabel = () => {
+    const dark = root.dataset.theme === 'dark';
+    themeBtn?.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  syncThemeLabel();
+  themeBtn?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+    syncThemeLabel();
+  });
+  // Follow the system setting until the visitor picks a theme here.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let saved: string | null = null;
+    try { saved = localStorage.getItem('theme'); } catch {}
+    if (saved) return;
+    root.dataset.theme = e.matches ? 'dark' : 'light';
+    syncThemeLabel();
+  });
+
   document.addEventListener('pointerdown', (e) => {
     if (isOpen() && nav && !nav.contains(e.target as Node)) setOpen(false);
   });
@@ -93,10 +122,10 @@ const links = [
     pointer-events: auto;
     width: min(100%, 480px);
     margin-inline: auto;
-    background: var(--bg);
+    background: var(--surface-raised);
     border-radius: var(--radius-nav);
     box-shadow:
-      inset 0 0 0 1px rgb(17 18 20 / 0.05),
+      inset 0 0 0 1px var(--nav-edge),
       0 4px 10px -4px rgb(17 18 20 / 0.08),
       0 28px 70px -28px rgb(17 18 20 / 0.22);
     overflow: hidden;
@@ -106,19 +135,21 @@ const links = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 8px;
     padding: var(--nav-pad);
   }
   .rnav__name {
     display: inline-flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
     min-height: 44px;
     padding-right: 8px;
     border-radius: var(--radius-nav-inner);
-    font-size: var(--small);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-size: var(--nav-name);
+    line-height: 1;
+    white-space: nowrap;
     color: var(--ink);
     text-decoration: none;
   }
@@ -140,11 +171,31 @@ const links = [
     height: 48px;
     border: 0;
     border-radius: var(--radius-nav-inner);
-    background: var(--ink);
-    color: var(--on-dark);
+    background: var(--button-bg);
+    color: var(--button-fg);
     cursor: pointer;
   }
-  .rnav__toggle:hover { background: var(--accent); }
+  .rnav__toggle:hover { background: var(--accent); color: var(--on-accent); }
+
+  .rnav__actions { display: flex; align-items: center; gap: 6px; flex: none; }
+
+  /* Theme toggle: same 48px rounded square as the menu button, quiet fill. */
+  .rnav__theme {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: var(--radius-nav-inner);
+    background: var(--tint);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .rnav__theme:hover { color: var(--accent); }
+  .rnav__icon { grid-area: 1 / 1; }
+  .rnav__icon--sun { display: none; }
+  :global([data-theme='dark']) .rnav__icon--sun { display: block; }
+  :global([data-theme='dark']) .rnav__icon--moon { display: none; }
   .rnav__line {
     position: absolute;
     left: 15px;
@@ -218,7 +269,7 @@ const links = [
     .rnav__drawer { transition: grid-template-rows 600ms var(--ease), visibility 0s linear 600ms; }
     [data-open='true'] .rnav__drawer { transition: grid-template-rows 600ms var(--ease), visibility 0s; }
     .rnav__line { transition: rotate 400ms var(--ease), top 400ms var(--ease); }
-    .rnav__toggle { transition: background-color 300ms var(--ease); }
+    .rnav__toggle, .rnav__theme { transition: background-color 300ms var(--ease), color 300ms var(--ease); }
     .rnav__link { transition: background-color 300ms var(--ease); }
     .rnav__arrow { transition: rotate 400ms var(--ease), border-color 300ms var(--ease); }
 
