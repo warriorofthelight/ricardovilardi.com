@@ -1,0 +1,35 @@
+---
+// One part of the work: a screenshot (or a red slot until it exists) and three bullets.
+import MediaSlot from '../MediaSlot.astro';
+import Text from '../Text.astro';
+interface Props {
+  title: string;
+  media: string; // label for the missing-image slot
+  points: string[];
+}
+const { title, media, points } = Astro.props;
+---
+<article class="block">
+  <div class="block__media"><MediaSlot label={media} /></div>
+  <div class="block__text">
+    <h3><Text value={title} /></h3>
+    <ul>
+      {points.map((p) => <li><Text value={p} /></li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .block {
+    display: grid;
+    gap: 28px;
+    padding-block: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .block:first-child { border-top: 0; padding-top: 0; }
+  @media (min-width: 900px) {
+    .block { grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+  }
+  .block__text { display: grid; gap: 16px; align-content: start; }
+  ul { padding-left: 1.2em; display: grid; gap: 8px; color: var(--ink-2); }
+</style>

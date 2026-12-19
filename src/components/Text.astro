@@ -1,0 +1,7 @@
+---
+// Renders a plain string, showing any [BRACKETED] placeholder in red.
+import { splitPlaceholders } from '../lib/placeholders';
+interface Props { value: string }
+const parts = splitPlaceholders(Astro.props.value);
+---
+{parts.map((p) => (p.placeholder ? <span class="placeholder">{p.text}</span> : p.text))}

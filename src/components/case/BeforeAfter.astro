@@ -1,0 +1,16 @@
+---
+// Side-by-side before/after of one pattern. Red slots until the images exist.
+import MediaSlot from '../MediaSlot.astro';
+interface Props { before: string; after: string }
+const { before, after } = Astro.props;
+---
+<div class="ba">
+  <figure><MediaSlot label={before} /><figcaption class="caption">Before</figcaption></figure>
+  <figure><MediaSlot label={after} /><figcaption class="caption">After</figcaption></figure>
+</div>
+
+<style>
+  .ba { display: grid; gap: 24px; }
+  @media (min-width: 768px) { .ba { grid-template-columns: 1fr 1fr; } }
+  figure { margin: 0; display: grid; gap: 10px; }
+</style>

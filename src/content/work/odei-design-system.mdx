@@ -1,0 +1,98 @@
+---
+title: A design system that AI can contribute to
+company: Odei
+summary: Odei makes construction software. I organised its design system around one way to create and edit components, and added a review lane so components made with AI are checked before they join the library.
+role: "Freelance. [ROLE AND WHAT I OWNED]"
+timeline: "[START MONTH]–[END MONTH] 2026"
+team: "[TEAM]"
+status: "[STATUS]"
+locked: false
+order: 3
+---
+import CaseSection from '../../components/case/CaseSection.astro';
+import Figures from '../../components/case/Figures.astro';
+import WorkBlock from '../../components/case/WorkBlock.astro';
+import Decision from '../../components/case/Decision.astro';
+import BeforeAfter from '../../components/case/BeforeAfter.astro';
+import Placeholder from '../../components/Placeholder.astro';
+
+{/*
+  Content rules for this page (CLAUDE.md):
+  - Show components and rules, never a full feature screen built from them.
+  - Never show AI-generated components for unreleased features
+    (e.g. "suppliers-01-new · Match", activity/machine/collaborator/work-order cards).
+  - Nothing from Odei Purchases: that case is locked.
+  - No invented facts: missing ones stay as [BRACKETED] placeholders.
+*/}
+
+<CaseSection id="shipped" label="What shipped" title="[ONE SENTENCE: WHAT THE SYSTEM DOES NOW]">
+  <Figures items={[
+    { value: '~120 [TO CONFIRM]', label: 'components organised' },
+    { value: '~2,000 [TO CONFIRM]', label: 'variants' },
+  ]} />
+
+  <ul>
+    <li>One way to create and edit components</li>
+    <li>A review lane for AI components</li>
+    <li>Redesigned settings</li>
+    <li>Framework pages</li>
+  </ul>
+
+  <p><Placeholder>[ANY USAGE OR SPEED NUMBERS, OR ONE LINE ON WHY THERE ARE NONE]</Placeholder></p>
+</CaseSection>
+
+<CaseSection id="problem" label="The problem" title="[ONE SENTENCE THAT SAYS THE PROBLEM]" tone="tint">
+  <p><Placeholder>[WHAT EXISTED BEFORE MAY 2026]</Placeholder></p>
+  <p><Placeholder>[WHAT WENT WRONG WITH IT, AND FOR WHOM]</Placeholder></p>
+</CaseSection>
+
+<CaseSection id="work" label="The work" title="[ONE SENTENCE THAT SAYS THE POINT OF THE FOUR PARTS]">
+  <div>
+    <WorkBlock
+      title="One way to create and edit"
+      media="[SCREENSHOT TO PICK: CREATE AND EDIT RULES, COMPONENTS ONLY]"
+      points={['[THREE POINTS ON WHAT THIS PART DOES]']}
+    />
+    <WorkBlock
+      title="A review lane for AI components"
+      media="[SCREENSHOT TO PICK: REVIEW LANE, NO UNRELEASED AI COMPONENTS]"
+      points={['[THREE POINTS ON WHAT THIS PART DOES]']}
+    />
+    <WorkBlock
+      title="Redesigned settings"
+      media="[SCREENSHOT TO PICK: SETTINGS PATTERNS AS COMPONENTS, NOT A FULL SCREEN]"
+      points={['[THREE POINTS ON WHAT THIS PART DOES]']}
+    />
+    <WorkBlock
+      title="Framework pages"
+      media="[SCREENSHOT TO PICK: A FRAMEWORK PAGE]"
+      points={['[THREE POINTS ON WHAT THIS PART DOES]']}
+    />
+  </div>
+</CaseSection>
+
+<CaseSection id="decisions" label="Key decisions" title="[ONE SENTENCE THAT SAYS WHAT THE DECISIONS HAVE IN COMMON]" tone="tint">
+  <Decision
+    question="How should components made with AI get into the library?"
+    options="[OPTIONS CONSIDERED]"
+    chosen="A review lane. [HOW IT WORKS]"
+    why="[WHY]"
+  />
+  <Decision
+    question="[SECOND DECISION: THE QUESTION]"
+    options="[OPTIONS CONSIDERED]"
+    chosen="[WHAT WAS CHOSEN]"
+    why="[WHY]"
+  />
+</CaseSection>
+
+<CaseSection id="tables" label="Table patterns" title="[ONE SENTENCE ON WHAT CHANGED IN THE TABLES]">
+  <BeforeAfter
+    before="[TABLE PATTERN BEFORE, FROM FIGMA]"
+    after="[TABLE PATTERN AFTER, FROM FIGMA]"
+  />
+</CaseSection>
+
+<CaseSection id="differently" label="What I'd do differently" title="[ONE SENTENCE THAT SAYS THE LESSON]" tone="ink">
+  <p><Placeholder>[WHAT I'D DO DIFFERENTLY, AND WHY]</Placeholder></p>
+</CaseSection>

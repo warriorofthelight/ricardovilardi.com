@@ -1,0 +1,36 @@
+---
+// One full-width band of a case study. Title follows "Label. A sentence that says the point."
+import Text from '../Text.astro';
+interface Props {
+  id: string;
+  label: string;
+  title: string;
+  tone?: 'white' | 'tint' | 'ink';
+}
+const { id, label, title, tone = 'white' } = Astro.props;
+const cls = { white: 'band', tint: 'band band--tint', ink: 'band band--ink' }[tone];
+---
+<section class={cls} aria-labelledby={id}>
+  <div class="container section">
+    <h2 id={id}><span class="section__label">{label}.</span> <Text value={title} /></h2>
+    <div class="prose">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .section { display: grid; gap: 40px; }
+  h2 { max-width: 22em; }
+  .section__label { color: var(--accent); }
+  .band--ink .section__label { color: var(--accent-on-dark); }
+
+  .prose { display: grid; gap: 20px; }
+  .prose > :global(p),
+  .prose > :global(ul),
+  .prose > :global(ol) { max-width: 42rem; color: var(--ink-2); }
+  .band--ink .prose > :global(p),
+  .band--ink .prose > :global(ul) { color: var(--on-dark-2); }
+  .prose > :global(ul),
+  .prose > :global(ol) { padding-left: 1.2em; display: grid; gap: 8px; }
+</style>

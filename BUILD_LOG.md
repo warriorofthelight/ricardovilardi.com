@@ -25,3 +25,21 @@ Feeds the `/how-i-built-this` page. Keep it honest and specific.
 
 **Rejected / fixed by hand**
 - _(none yet)_
+
+## 2026-12-19 — Odei design system case (skeleton)
+
+**Built**
+- `src/content.config.ts`: the `work` collection (glob over `src/content/work/*.mdx`), schema from the CLAUDE.md frontmatter. `cover` is optional until screenshots exist.
+- `src/pages/work/[slug].astro`: case template (hero + meta row, cover band, MDX body, next case). Skips `locked: true` entries, so Odei Purchases can never be rendered from the public collection.
+- Case components in `src/components/case/`: section band, figures, work block, decision card, before/after.
+- `src/components/Text.astro`: shows `[BRACKETED]` placeholders from frontmatter in red.
+- `src/content/work/odei-design-system.mdx`: the CLAUDE.md section order, with every missing fact as a red placeholder (36 on this page).
+
+**Decisions made by Claude, waiting for Ricardo**
+- Copy drafted by Claude: the summary/intro sentence and the first decision question ("How should components made with AI get into the library?"). Everything else is Ricardo's wording from CLAUDE.md or a placeholder.
+- Extra section "Table patterns" (before/after) as the system section, because TODO.md asks for it.
+- Band order: white hero, tint cover, then alternating, dark band for "What I'd do differently".
+- With only one public case, the "Next case" link goes back to selected work.
+
+**Rejected / fixed by hand**
+- _(none yet)_

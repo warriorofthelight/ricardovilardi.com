@@ -1,0 +1,36 @@
+---
+// A key decision: the question, the options considered, what was chosen, why.
+import Text from '../Text.astro';
+interface Props {
+  question: string;
+  options: string;
+  chosen: string;
+  why: string;
+}
+const { question, options, chosen, why } = Astro.props;
+---
+<article class="decision">
+  <h3><Text value={question} /></h3>
+  <dl>
+    <div><dt>Options considered</dt><dd><Text value={options} /></dd></div>
+    <div><dt>Chosen</dt><dd><Text value={chosen} /></dd></div>
+    <div><dt>Why</dt><dd><Text value={why} /></dd></div>
+  </dl>
+</article>
+
+<style>
+  .decision {
+    display: grid;
+    gap: 20px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--bg);
+  }
+  @media (max-width: 599px) { .decision { padding: 24px 20px; } }
+  h3 { font-size: var(--h3); }
+  dl { display: grid; gap: 16px; margin: 0; }
+  @media (min-width: 900px) { dl { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+  dt { font-size: var(--caption); font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  dd { margin: 0; color: var(--ink-2); }
+</style>
