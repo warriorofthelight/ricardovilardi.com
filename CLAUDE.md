@@ -84,6 +84,12 @@ Rules:
 - Mostly white bands with lots of air; screenshots sit in `--tint` panels (`--radius-panel`), inset from the top and bleeding off the bottom edge. Work rows are split 5/7 and alternate sides. The contact band and next-case band are `--ink` with rounded top corners. Content sits in a `--max` container.
 - Primary buttons are `--ink` with `--radius-button`; hover goes to `--accent`. Motion is slow and soft (`--ease`, 300–900ms) and off under `prefers-reduced-motion`.
 - Nav: "reveal" navigation, chosen by Ricardo on 2026-12-19 (modelled on mattoel.com's free Framer component "Reveal Navigations", rebuilt in plain Astro/CSS/JS, no Framer code). A fixed white panel, max 480px, centred at the top: name + a dark round menu button. The button opens a numbered list (01 Work, 02 About, 03 LinkedIn, 04 Let's talk) in `--font-display`, with hairlines, a `--tint` hover row and arrows that turn on hover. Links arrive staggered; Escape, outside click or a link closes it; the list scrolls inside the panel on short screens; no motion under reduced motion. Same on every screen size.
+- Nested corners (Ricardo, 2026-12-19; tokens in `tokens.css`). When a shape sits inside another rounded shape:
+  1. Share the centre: inner radius = outer radius − the distance between the two edges.
+  2. Count the border: that distance includes the outer element's border.
+  3. Floor: never go below half the outer radius.
+  4. Exception: at a distance of 24px or more the inner shape keeps its own radius (between about 15px and 24px, blend from the floor to its own radius).
+  Pairs in use: nav 20 → avatar and menu button 12 (gap 8), menu rows 10 (gap 12); panels 28 → media 14 (gap ≥ 20, so own radius = half); diagram step 14 → number 7 (gap 12, floor). Avatar and menu button are the same 48px rounded square. Outline icons (the nav arrows) and pills that sit 24px+ inside are exempt. Focus rings follow the element's own radius.
 - Do not copy the reference site's code, copy or distinctive assets (gradient orbs, inline photo/icon tiles in the H1, mono labels).
 - Key figures (metrics) are set large in `--font-display`, in `--accent` (or `--accent-on-dark` on dark bands).
 - Product screenshots: `--radius-media`, 1px `--line` border, never upscaled past their pixel size.

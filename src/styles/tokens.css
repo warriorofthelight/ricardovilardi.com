@@ -38,6 +38,18 @@
   --radius-media: 14px;   /* screenshots inside a panel */
   --radius-button: 12px;
   --radius-pill: 999px;   /* chips */
+  --radius-nav: 20px;     /* the nav panel */
+  --nav-pad: 8px;         /* bar padding: nav edge to avatar / menu button */
+  --nav-list-pad: 12px;   /* nav edge to the menu rows */
+
+  /* Nested radius rule (see CLAUDE.md "Nested corners"):
+     inner = outer - gap, never below half of outer; at a gap of 24px or more
+     the inner element keeps its own radius. --nested(R, gap) is written out
+     below for each pair the site uses. */
+  --radius-nav-inner: max(calc(var(--radius-nav) - var(--nav-pad)), calc(var(--radius-nav) / 2));      /* 12px */
+  --radius-nav-row: max(calc(var(--radius-nav) - var(--nav-list-pad)), calc(var(--radius-nav) / 2));   /* 10px */
+  --step-pad: 12px;       /* diagram step row padding */
+  --radius-step-n: max(calc(var(--radius-media) - var(--step-pad)), calc(var(--radius-media) / 2));    /* 7px */
   --max: 1280px;
   --gutter: clamp(20px, 5vw, 64px);
   --section: clamp(88px, 10vw, 152px);  /* vertical padding of a band */

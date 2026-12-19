@@ -2,6 +2,8 @@
 // Reveal navigation: a compact panel at the top that unfolds into a numbered,
 // vertical list. Behaviour modelled on a Framer component Ricardo picked
 // (mattoel.com "Reveal Navigations"); rebuilt here in plain HTML/CSS/JS.
+import { Image } from 'astro:assets';
+import avatar from '../assets/ricardo-vilardi.jpg';
 const linkedin = 'https://www.linkedin.com/in/ricardovilardi/';
 const links = [
   { label: 'Work', href: '/#work' },
@@ -13,7 +15,10 @@ const links = [
 <header class="site-header">
   <nav class="rnav" aria-label="Main" data-rnav>
     <div class="rnav__bar">
-      <a class="rnav__name" href="/">Ricardo Vilardi</a>
+      <a class="rnav__name" href="/">
+        <Image class="rnav__avatar" src={avatar} alt="" width={48} height={48} densities={[1, 2]} format="webp" loading="eager" />
+        <span>Ricardo Vilardi</span>
+      </a>
       <button
         class="rnav__toggle"
         type="button"
@@ -89,7 +94,7 @@ const links = [
     width: min(100%, 480px);
     margin-inline: auto;
     background: var(--bg);
-    border-radius: 20px;
+    border-radius: var(--radius-nav);
     box-shadow:
       inset 0 0 0 1px rgb(17 18 20 / 0.05),
       0 4px 10px -4px rgb(17 18 20 / 0.08),
@@ -102,12 +107,15 @@ const links = [
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 8px 8px 8px 20px;
+    padding: var(--nav-pad);
   }
   .rnav__name {
     display: inline-flex;
     align-items: center;
+    gap: 12px;
     min-height: 44px;
+    padding-right: 8px;
+    border-radius: var(--radius-nav-inner);
     font-size: var(--small);
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -115,14 +123,23 @@ const links = [
     text-decoration: none;
   }
 
-  /* Toggle: dark circle, two lines that cross into an X without resizing. */
+  /* Avatar and menu button share one shape: 48px, nested radius. */
+  .rnav__avatar {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-nav-inner);
+    object-fit: cover;
+  }
+
+  /* Toggle: dark square, two lines that cross into an X without resizing. */
   .rnav__toggle {
     position: relative;
     flex: none;
     width: 48px;
     height: 48px;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--radius-nav-inner);
     background: var(--ink);
     color: var(--on-dark);
     cursor: pointer;
@@ -152,13 +169,13 @@ const links = [
     min-height: 0;
     list-style: none;
     margin: 0;
-    padding: 0 12px;
+    padding: 0 var(--nav-list-pad);
     /* On short screens the list scrolls inside the panel; the bar stays put. */
-    max-height: calc(100dvh - 16px - 64px - 16px);
+    max-height: calc(100dvh - var(--nav-space) - 16px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  [data-open='true'] .rnav__list { padding-bottom: 12px; }
+  [data-open='true'] .rnav__list { padding-bottom: var(--nav-list-pad); }
 
   .rnav__item + .rnav__item { border-top: 1px solid var(--line); }
   .rnav__link {
@@ -167,7 +184,7 @@ const links = [
     gap: 14px;
     min-height: 76px;
     padding: 0 16px;
-    border-radius: 12px;
+    border-radius: var(--radius-nav-row);
     color: var(--ink);
     text-decoration: none;
   }
