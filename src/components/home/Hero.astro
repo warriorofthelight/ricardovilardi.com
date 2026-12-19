@@ -2,32 +2,30 @@
 import MediaSlot from '../MediaSlot.astro';
 ---
 <section class="band hero" aria-labelledby="hero-title">
-  <div class="container hero__grid">
+  <div class="container hero__inner">
     <div class="hero__text">
       <p class="eyebrow">Senior Product Designer · Valencia</p>
       <h1 id="hero-title">I design complex B2B software, and the systems underneath it.</h1>
-      <p class="hero__intro">
+      <p class="lead hero__intro">
         Construction software at Odei, AI-built surveys at Factorial, time management at PeopleForce,
         community at Glassdoor. I turn messy, multi-step workflows into consistent patterns that teams
         and AI can build on.
       </p>
     </div>
-    <div class="hero__media">
+    <div class="panel hero__media">
       <!-- Factorial survey editor screenshot: waiting for Factorial's permission (TODO.md). -->
-      <MediaSlot label="[FACTORIAL SURVEY EDITOR SCREENSHOT, PENDING PERMISSION]" />
+      <div class="hero__frame">
+        <MediaSlot label="[FACTORIAL SURVEY EDITOR SCREENSHOT, PENDING PERMISSION]" />
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .hero__grid {
-    display: grid;
-    gap: 48px;
-    align-items: center;
-  }
-  .hero__text { display: grid; gap: 20px; max-width: 46rem; }
-  .hero__intro { color: var(--ink-2); font-size: 19px; }
-  @media (min-width: 960px) {
-    .hero__grid { grid-template-columns: 1.05fr 1fr; gap: 56px; }
-  }
+  .hero { padding-top: clamp(64px, 9vw, 136px); padding-bottom: calc(var(--section) / 2); }
+  .hero__inner { display: grid; gap: clamp(48px, 7vw, 96px); }
+  .hero__text { display: grid; gap: 28px; }
+  .hero h1 { max-width: 13.5em; }
+  .hero__media { padding: clamp(20px, 5vw, 72px) clamp(20px, 5vw, 72px) 0; }
+  .hero__frame :global(.media-slot) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; aspect-ratio: 16 / 8; }
 </style>

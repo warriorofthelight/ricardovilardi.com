@@ -14,7 +14,7 @@ This site is also evidence that Ricardo builds what he designs. Ricardo makes th
 - Case studies are **MDX** in an Astro content collection: `src/content/work/*.mdx`.
 - Hosting: **Cloudflare Pages**, connected to a private GitHub repo. Push to `main` deploys production; every other branch gets a preview URL.
 - Password protection: a **Cloudflare Pages Function** (see "Locked pages").
-- Fonts: Google Fonts, Space Grotesk (500, 700) and Inter (400, 500, 600), `display=swap`.
+- Fonts: Google Fonts, Instrument Serif (400, H1 only) and Inter (400, 500, 600), `display=swap`.
 
 Keep dependencies minimal. Before adding a package, say why and wait for a yes.
 
@@ -30,48 +30,59 @@ npx wrangler pages dev dist   # test the build WITH Pages Functions (needed for 
 
 ## Design tokens
 
-Taken from the approved design canvas. Do not invent new colours or sizes; add a token if something is missing and tell Ricardo.
+Restyled 2026-12-19 on Ricardo's request: a quieter, neutral system that takes its principles (not its code, copy or assets) from a reference portfolio, with Instrument Serif for H1s. Source of truth is `src/styles/tokens.css`. Do not invent new colours or sizes; add a token if something is missing and tell Ricardo.
 
 ```css
 :root {
   /* colour */
-  --ink: #0E1014;          /* text, dark bands */
-  --ink-2: #3A3F4A;        /* body secondary */
-  --muted: #5A606C;        /* labels, captions */
-  --line: #DCE0F0;         /* borders on light */
+  --ink: #111214;          /* text, dark bands, primary buttons */
+  --ink-2: #3D3F45;        /* body secondary */
+  --muted: #5E6067;        /* labels, captions */
+  --line: #E3E3E0;         /* borders on light */
   --bg: #FFFFFF;
-  --tint: #F2F4FF;         /* light bands, chips */
-  --accent: #2B45E8;       /* links, primary buttons, key figures */
+  --tint: #F2F2F0;         /* light bands, media panels, chips */
+  --accent: #2B45E8;       /* links, key figures, section labels */
   --accent-hover: #1A2FB8;
   --on-dark: #FFFFFF;
-  --on-dark-2: #C9CEDA;    /* body on dark */
-  --on-dark-muted: #9AA1B2;
+  --on-dark-2: #C8C9CD;    /* body on dark */
+  --on-dark-muted: #9C9EA5;
   --accent-on-dark: #9DB0FF;
+  --placeholder: #B3261E;  /* red [BRACKETED] placeholders, dev only */
+  --placeholder-bg: #FDECEA;
 
   /* type */
-  --font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;  /* H1 only */
+  --font-display: Inter, system-ui, sans-serif;      /* H2, H3, figures */
   --font-body: Inter, system-ui, sans-serif;
-  --h1: clamp(40px, 5vw, 60px);   /* line-height 1.03, letter-spacing -0.02em */
-  --h2: clamp(32px, 3.4vw, 44px); /* line-height 1.05 */
-  --h3: clamp(24px, 2.4vw, 34px); /* line-height 1.08 */
-  --body: 17px;                    /* line-height 1.55 */
+  --h1: clamp(46px, 6.6vw, 96px);   /* serif 400, line-height 1, letter-spacing -0.015em */
+  --h2: clamp(30px, 3.6vw, 52px);   /* 500, line-height 1.04, letter-spacing -0.035em */
+  --h3: clamp(23px, 2.2vw, 32px);   /* 500, line-height 1.12, letter-spacing -0.025em */
+  --lead: clamp(18px, 1.45vw, 21px);/* intros, line-height 1.4 */
+  --body: 17px;                     /* line-height 1.55 */
   --small: 15px;
-  --caption: 13px;                 /* never smaller */
+  --caption: 13px;                  /* never smaller; uppercase labels use it */
 
   /* shape & space */
-  --radius-card: 24px;
+  --radius-panel: 28px;   /* media panels, cards, dark bands' top corners */
   --radius-media: 14px;
-  --radius-pill: 999px;
-  --max: 1240px;
-  --gutter: 32px;                  /* 16px under 600px */
-  --section: 80px;                 /* vertical padding of a band; 56px on mobile */
+  --radius-button: 12px;
+  --radius-pill: 999px;   /* chips */
+  --max: 1280px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section: clamp(88px, 10vw, 152px);  /* 72px under 600px */
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-media: 0 24px 48px -24px rgb(17 18 20 / 0.28);
 }
 ```
 
 Rules:
-- Headings in `--font-display`, everything else in `--font-body`. Sentence case everywhere.
+- H1 in `--font-serif` (Instrument Serif, 400). H2/H3 in `--font-display` (Inter 500, tight tracking), everything else in `--font-body`. Sentence case everywhere; small labels (eyebrows, meta, figure labels) may be uppercase at `--caption` with 0.08em tracking.
 - One accent colour. No gradients, no emoji, no decorative accent bars.
-- Full-width bands alternate white / `--tint` / `--ink`; content sits in a `--max` container.
+- Mostly white bands with lots of air; screenshots sit in `--tint` panels (`--radius-panel`), inset from the top and bleeding off the bottom edge. Work rows are split 5/7 and alternate sides. The contact band and next-case band are `--ink` with rounded top corners. Content sits in a `--max` container.
+- Primary buttons are `--ink` with `--radius-button`; hover goes to `--accent`. Motion is slow and soft (`--ease`, 300–900ms) and off under `prefers-reduced-motion`.
+- Do not copy the reference site's code, copy or distinctive assets (gradient orbs, inline photo/icon tiles in the H1, floating pill nav, mono labels).
 - Key figures (metrics) are set large in `--font-display`, in `--accent` (or `--accent-on-dark` on dark bands).
 - Product screenshots: `--radius-media`, 1px `--line` border, never upscaled past their pixel size.
 - Accessibility: real `<a>` and `<button>`, visible focus, 44px targets, alt text on every screenshot, contrast 4.5:1. Respect `prefers-reduced-motion`.

@@ -4,7 +4,7 @@ const linkedin = 'https://www.linkedin.com/in/ricardovilardi/';
 // Email not decided yet (TODO.md). When it is, set `email` and the mailto + visible text both appear.
 const email: string | null = null;
 ---
-<section class="band band--ink" id="contact" aria-labelledby="contact-title">
+<section class="band band--ink band--lifted" id="contact" aria-labelledby="contact-title">
   <div class="container contact">
     <h2 id="contact-title">Building complex B2B software? Let's talk.</h2>
     <ul class="contact__list">
@@ -23,10 +23,10 @@ const email: string | null = null;
 </section>
 
 <style>
-  .contact { display: grid; gap: 32px; }
-  .contact h2 { max-width: 18ch; }
-  .contact__list { list-style: none; display: grid; gap: 12px; font-size: 19px; }
+  .contact { display: grid; gap: 48px; }
+  .contact h2 { max-width: 16ch; }
+  .contact__list { list-style: none; display: grid; gap: 8px; font-size: var(--lead); padding-top: 24px; border-top: 1px solid rgb(255 255 255 / 0.12); }
   .contact__list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 44px; }
   .contact__list a { display: inline-flex; align-items: center; min-height: 44px; }
-  .contact__label { width: 6em; color: var(--on-dark-muted); font-size: var(--small); }
+  .contact__label { width: 7em; color: var(--on-dark-muted); font-size: var(--caption); letter-spacing: 0.08em; text-transform: uppercase; }
 </style>

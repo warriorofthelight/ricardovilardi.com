@@ -43,3 +43,30 @@ Feeds the `/how-i-built-this` page. Keep it honest and specific.
 
 **Rejected / fixed by hand**
 - _(none yet)_
+
+## 2026-12-19 — Restyle after a reference portfolio
+
+**Decision (Ricardo)**
+- Asked for the CSS and visual style to feel like jonaflores.com, with Instrument Serif for H1s instead of that site's headline font. This replaces the approved Space Grotesk / Inter tokens; CLAUDE.md's token section is updated to match.
+
+**What Claude took from the reference (principles, not code)**
+- Neutral warm greys, near-black ink, dark rounded-rectangle buttons.
+- Much more whitespace between bands; large display type with tight tracking.
+- Work as alternating split rows, each screenshot inside a big rounded grey panel, inset and bleeding off one edge, with a slow nudge on hover.
+- A dark band with rounded top corners near the end of the page.
+
+**What Claude deliberately did not take, so the site doesn't read as a clone**
+- No gradient orbs or colourful tiles (also against the "no gradients" rule), no photo/icon tiles inside the H1, no floating two-pill nav (a single sticky bar instead), no mono font for labels (Inter uppercase instead), no centred hero (left-aligned, with the hero screenshot below).
+- Kept Ricardo's single blue accent for links, key figures and section labels.
+
+**Built**
+- `tokens.css`: new palette, `--font-serif`, new type scale, `--lead`, `--radius-panel`, `--radius-button`, `--ease`, `--shadow-media`; `--max` 1240 → 1280; fluid `--gutter` and `--section`. Removed `--radius-card` (replaced by `--radius-panel`).
+- Home: sticky translucent nav (static under 600px so it doesn't eat the screen), stacked hero with panel, figures with top rules, split work rows, dark Glassdoor figure panel, PeopleForce as a quiet grey row, about on white, contact as a lifted dark band.
+- Case template: serif H1, uppercase meta labels, cover in a panel, work blocks as alternating split rows, decisions as grey panels, next-case link as a lifted dark band.
+- Contrast checked for every text/background token pair: lowest is `--muted` on `--tint` at 5.6:1. No horizontal scroll at 360px.
+
+**Waiting for Ricardo**
+- Approve or change the restyle on the preview before it merges. The branch also carries the Odei design system case skeleton, which stays off `main` until its placeholders are mostly filled.
+
+**Rejected / fixed by hand**
+- _(none yet)_

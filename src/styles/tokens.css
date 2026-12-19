@@ -1,18 +1,19 @@
-/* Design tokens from the approved design canvas. Do not invent new values:
-   add a token here and tell Ricardo. */
+/* Design tokens. Restyle of 2026-12-19 (see BUILD_LOG.md): a quieter, neutral
+   system after Ricardo's reference, with Instrument Serif for H1s.
+   Do not invent new values: add a token here and tell Ricardo. */
 :root {
-  /* colour */
-  --ink: #0E1014;
-  --ink-2: #3A3F4A;
-  --muted: #5A606C;
-  --line: #DCE0F0;
+  /* colour: neutral greys, near-black ink, one blue accent */
+  --ink: #111214;          /* text, dark bands, primary buttons */
+  --ink-2: #3D3F45;        /* body secondary */
+  --muted: #5E6067;        /* labels, captions (5.6:1 on --tint) */
+  --line: #E3E3E0;         /* borders on light */
   --bg: #FFFFFF;
-  --tint: #F2F4FF;
-  --accent: #2B45E8;
+  --tint: #F2F2F0;         /* light bands, media panels, chips */
+  --accent: #2B45E8;       /* links, key figures, section labels */
   --accent-hover: #1A2FB8;
   --on-dark: #FFFFFF;
-  --on-dark-2: #C9CEDA;
-  --on-dark-muted: #9AA1B2;
+  --on-dark-2: #C8C9CD;    /* body on dark */
+  --on-dark-muted: #9C9EA5;
   --accent-on-dark: #9DB0FF;
 
   /* ADDED (needs Ricardo's OK): red for visible bracketed placeholders.
@@ -21,27 +22,31 @@
   --placeholder-bg: #FDECEA;
 
   /* type */
-  --font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif; /* H1 only */
+  --font-display: Inter, system-ui, sans-serif;  /* H2, H3, figures */
   --font-body: Inter, system-ui, sans-serif;
-  --h1: clamp(40px, 5vw, 60px);
-  --h2: clamp(32px, 3.4vw, 44px);
-  --h3: clamp(24px, 2.4vw, 34px);
-  --body: 17px;
+  --h1: clamp(46px, 6.6vw, 96px);   /* serif 400, line-height 1, letter-spacing -0.015em */
+  --h2: clamp(30px, 3.6vw, 52px);   /* 500, line-height 1.04, letter-spacing -0.035em */
+  --h3: clamp(23px, 2.2vw, 32px);   /* 500, line-height 1.12, letter-spacing -0.025em */
+  --lead: clamp(18px, 1.45vw, 21px);/* intros, line-height 1.4 */
+  --body: 17px;                     /* line-height 1.55 */
   --small: 15px;
-  --caption: 13px;
+  --caption: 13px;                  /* never smaller; uppercase labels use it */
 
   /* shape & space */
-  --radius-card: 24px;
-  --radius-media: 14px;
-  --radius-pill: 999px;
-  --max: 1240px;
-  --gutter: 32px;
-  --section: 80px;
+  --radius-panel: 28px;   /* media panels, cards, dark bands' top corners */
+  --radius-media: 14px;   /* screenshots inside a panel */
+  --radius-button: 12px;
+  --radius-pill: 999px;   /* chips */
+  --max: 1280px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section: clamp(88px, 10vw, 152px);  /* vertical padding of a band */
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-media: 0 24px 48px -24px rgb(17 18 20 / 0.28);
 }
 
 @media (max-width: 599px) {
-  :root {
-    --gutter: 16px;
-    --section: 56px;
-  }
+  :root { --section: 72px; }
 }

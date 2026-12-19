@@ -10,7 +10,7 @@ interface Props {
 const { title, media, points } = Astro.props;
 ---
 <article class="block">
-  <div class="block__media"><MediaSlot label={media} /></div>
+  <div class="block__media panel"><MediaSlot label={media} /></div>
   <div class="block__text">
     <h3><Text value={title} /></h3>
     <ul>
@@ -20,16 +20,21 @@ const { title, media, points } = Astro.props;
 </article>
 
 <style>
-  .block {
-    display: grid;
-    gap: 28px;
-    padding-block: 40px;
-    border-top: 1px solid var(--line);
-  }
-  .block:first-child { border-top: 0; padding-top: 0; }
+  .block { display: grid; gap: 32px; align-items: center; }
+  .block + .block { margin-top: clamp(64px, 8vw, 120px); }
   @media (min-width: 900px) {
-    .block { grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+    .block { grid-template-columns: 7fr 5fr; gap: clamp(40px, 5vw, 80px); }
+    .block:nth-child(even) .block__media { order: 2; }
+    .block:nth-child(even) { grid-template-columns: 5fr 7fr; }
   }
-  .block__text { display: grid; gap: 16px; align-content: start; }
+  .block__media { aspect-ratio: 1 / 0.78; }
+  .block__media > :global(.media-slot) {
+    position: absolute;
+    inset: 12% -1px -1px 10%;
+    aspect-ratio: auto;
+    border-bottom-right-radius: 0;
+    box-shadow: var(--shadow-media);
+  }
+  .block__text { display: grid; gap: 18px; align-content: start; }
   ul { padding-left: 1.2em; display: grid; gap: 8px; color: var(--ink-2); }
 </style>

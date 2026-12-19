@@ -15,21 +15,33 @@ const linkedin = 'https://www.linkedin.com/in/ricardovilardi/';
 
 <style>
   .site-header {
-    border-bottom: 1px solid var(--line);
-    background: var(--bg);
+    position: relative;
+    top: 0;
+    z-index: 20;
+    background: rgb(255 255 255 / 0.82);
+    backdrop-filter: blur(16px) saturate(1.6);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    border-bottom: 1px solid rgb(17 18 20 / 0.06);
+  }
+  /* Sticky only where the bar fits on one line. */
+  @media (min-width: 600px) {
+    .site-header { position: sticky; }
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .site-header { background: var(--bg); }
   }
   .nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 24px;
-    padding-block: 12px;
+    gap: 4px 24px;
+    padding-block: 10px;
   }
   .nav__name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 19px;
+    font-size: var(--small);
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--ink);
     text-decoration: none;
     min-height: 44px;
@@ -40,7 +52,7 @@ const linkedin = 'https://www.linkedin.com/in/ricardovilardi/';
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 4px 20px;
+    gap: 4px 24px;
     flex-wrap: wrap;
   }
   .nav__links a:not(.button) {
@@ -49,13 +61,12 @@ const linkedin = 'https://www.linkedin.com/in/ricardovilardi/';
     min-height: 44px;
     color: var(--ink-2);
     font-size: var(--small);
-    font-weight: 500;
     text-decoration: none;
   }
-  .nav__links a:not(.button):hover { color: var(--accent); text-decoration: underline; }
+  .nav__links a:not(.button):hover { color: var(--ink); opacity: 0.6; }
 
   @media (max-width: 599px) {
     .nav__links { gap: 4px 16px; }
-    .nav__links .button { padding-inline: 16px; }
+    .nav__links .button { padding-inline: 14px; }
   }
 </style>

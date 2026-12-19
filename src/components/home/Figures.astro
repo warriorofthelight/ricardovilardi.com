@@ -6,7 +6,7 @@ const figures = [
   { value: 'NN/g', label: 'certified in UX management and interaction design' },
 ];
 ---
-<section class="band band--tint" aria-label="In numbers">
+<section class="figures-band" aria-label="In numbers">
   <div class="container">
     <ul class="figures">
       {figures.map((f) => (
@@ -20,19 +20,27 @@ const figures = [
 </section>
 
 <style>
+  .figures-band { padding-block: calc(var(--section) / 2) var(--section); }
   .figures {
     list-style: none;
     display: grid;
     gap: 32px;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   }
-  .figure { display: grid; gap: 8px; align-content: start; }
+  .figure {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
   .figure__value {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 500;
     font-size: var(--h2);
-    line-height: 1.05;
+    line-height: 1;
+    letter-spacing: -0.04em;
     color: var(--accent);
   }
-  .figure__label { color: var(--ink-2); font-size: var(--small); }
+  .figure__label { color: var(--ink-2); font-size: var(--small); line-height: 1.4; max-width: 24ch; }
 </style>

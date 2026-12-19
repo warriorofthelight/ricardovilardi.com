@@ -20,15 +20,16 @@ const cls = { white: 'band', tint: 'band band--tint', ink: 'band band--ink' }[to
 </section>
 
 <style>
-  .section { display: grid; gap: 40px; }
-  h2 { max-width: 22em; }
+  .section { display: grid; gap: 48px; }
+  h2 { max-width: 20em; }
+  /* "Label. Sentence." The label reads in accent, the sentence in ink. */
   .section__label { color: var(--accent); }
   .band--ink .section__label { color: var(--accent-on-dark); }
 
-  .prose { display: grid; gap: 20px; }
+  .prose { display: grid; gap: 24px; }
   .prose > :global(p),
   .prose > :global(ul),
-  .prose > :global(ol) { max-width: 42rem; color: var(--ink-2); }
+  .prose > :global(ol) { max-width: 40rem; color: var(--ink-2); }
   .band--ink .prose > :global(p),
   .band--ink .prose > :global(ul) { color: var(--on-dark-2); }
   .prose > :global(ul),
