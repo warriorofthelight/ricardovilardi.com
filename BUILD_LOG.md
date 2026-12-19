@@ -97,3 +97,9 @@ Feeds the `/how-i-built-this` page. Keep it honest and specific.
 - Sample data in the file is fictional (Participant 1…, "My Custom Survey Q3/25"). The signed-in user in the sidebar is named "Alicia Keys", which is fictional here but a real person's name.
 
 **Still placeholders:** team, section sentences, the problem, three points per flow, three decisions, reuse rows, two lessons.
+
+**Follow-up: creation flow as a video (Ricardo)**
+- Ricardo asked for the creation flow as a video from his Figma prototype. The Figma connector's video export only renders keyframe animations, not click-through prototypes, so Claude followed the prototype's links instead: the surveys list → open One → seven chat steps (overlays) → "Sure, let's start creating" → Thinking → creating the survey → the editor. Each screen was exported from Figma, the chat overlays were composited over the list screen, and ffmpeg stitched them with 0.35s fades (the prototype uses 0.3s Smart Animate). 26.6s, 1440×900, H.264, muted, 630 KB. Timings are longer than the prototype's 1.2s delays so the chat can be read.
+- On the page it loops muted while on screen and pauses off screen. A play/pause button (44px, nested 14px corner) is always there. Under reduced motion it doesn't autoplay and shows the poster (the chat proposing the survey structure).
+- The sidebar user in the file is "Alicia Keys" with her photo. Claude replaced it with a fictional "Jordan Lee" and an initials avatar in the video and in the data exploration still. The Figma file is unchanged.
+- Bug fixed on the way: the work rows alternated with `:nth-child`, which broke once a component added a `<script>`; now `:nth-of-type`.

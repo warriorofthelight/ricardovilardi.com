@@ -18,7 +18,8 @@ import WorkBlock from '../../components/case/WorkBlock.astro';
 import Decision from '../../components/case/Decision.astro';
 import ReuseTable from '../../components/case/ReuseTable.astro';
 import Placeholder from '../../components/Placeholder.astro';
-import createImg from './img/factorial-surveys/create.webp';
+import creationPoster from './img/factorial-surveys/creation-poster.webp';
+import creationVideo from './img/factorial-surveys/creation-flow.mp4';
 import answerImg from './img/factorial-surveys/answer.webp';
 import resultsImg from './img/factorial-surveys/results.webp';
 
@@ -49,8 +50,9 @@ import resultsImg from './img/factorial-surveys/results.webp';
     <WorkBlock
       title="Creation, for HR admins"
       media="[FLOW 1 SCREENSHOT FROM FIGMA]"
-      image={createImg}
-      alt="The One chat on the right, after the HR admin says 'Sure, let's start creating'. It lists its steps: creating sections, setting multiple and single choice questions, adding descriptions and rating questions. The page on the left shows 'Creating survey…'."
+      image={creationPoster}
+      video={creationVideo}
+      alt="Screen recording of the creation flow, made from the Figma prototype. From the surveys list, the HR admin opens One, answers its questions about who the survey is for and what it should measure, and accepts the proposed structure. One then creates the sections and questions, and the survey opens in the editor."
       points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
     />
     <WorkBlock

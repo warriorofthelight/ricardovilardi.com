@@ -1,6 +1,6 @@
 ---
 // One part of the work: a screenshot (or a red slot until it exists) and three bullets.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import MediaSlot from '../MediaSlot.astro';
 import Text from '../Text.astro';
@@ -9,13 +9,24 @@ interface Props {
   media: string; // label for the missing-image slot
   image?: ImageMetadata; // screenshot, once it exists (2x export)
   alt?: string;
+  video?: string; // muted looping clip (imported .mp4 URL); `image` is its poster
+
   points: string[];
 }
-const { title, media, image, alt, points } = Astro.props;
+const { title, media, image, alt, video, points } = Astro.props;
+const poster = video && image ? await getImage({ src: image, format: 'webp' }) : undefined;
 ---
 <article class="block">
   <div class="block__media panel">
-    {image && alt ? (
+    {video && poster && alt ? (
+      <div class="block__video" data-flow-video>
+        <video class="block__img" src={video} poster={poster.src} width={image!.width} height={image!.height} muted loop playsinline preload="none" aria-label={alt}></video>
+        <button class="block__play" type="button" aria-label="Play video" data-state="paused">
+          <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    ) : image && alt ? (
       <Image class="block__img" src={image} alt={alt} width={Math.round(image.width / 2)} widths={[Math.round(image.width / 2), image.width]} sizes="(min-width: 900px) 60vw, 100vw" />
     ) : (
       <MediaSlot label={media} />
@@ -31,11 +42,11 @@ const { title, media, image, alt, points } = Astro.props;
 
 <style>
   .block { display: grid; gap: 32px; align-items: center; }
-  .block + .block { margin-top: clamp(64px, 8vw, 120px); }
+  .block ~ .block { margin-top: clamp(64px, 8vw, 120px); }
   @media (min-width: 900px) {
     .block { grid-template-columns: 7fr 5fr; gap: clamp(40px, 5vw, 80px); }
-    .block:nth-child(even) .block__media { order: 2; }
-    .block:nth-child(even) { grid-template-columns: 5fr 7fr; }
+    .block:nth-of-type(even) .block__media { order: 2; }
+    .block:nth-of-type(even) { grid-template-columns: 5fr 7fr; }
   }
   .block__media { aspect-ratio: 1 / 0.78; }
   .block__media > :global(.media-slot) {
@@ -58,6 +69,56 @@ const { title, media, image, alt, points } = Astro.props;
     border-radius: var(--radius-media) 0 0 0;
     box-shadow: var(--shadow-media);
   }
+  /* Video: same placement as a screenshot. Play/pause sits in the free corner of the panel.
+     Nested corners: panel 28 − gap 16 = 12, floor is half of 28 → 14. */
+  .block__play {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-raised);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 300ms var(--ease), color 300ms var(--ease);
+  }
+  .block__play:hover { background: var(--button-bg); color: var(--button-fg); }
+  .block__play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .block__play[data-state='playing'] .icon-play,
+  .block__play[data-state='paused'] .icon-pause { display: none; }
+  @media (prefers-reduced-motion: reduce) { .block__play { transition: none; } }
   .block__text { display: grid; gap: 18px; align-content: start; }
   ul { padding-left: 1.2em; display: grid; gap: 8px; color: var(--ink-2); }
 </style>
+
+<script>
+  // Flow clips play muted and looped while on screen; never on their own under reduced motion.
+  // The button always pauses or plays (WCAG 2.2.2).
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-flow-video]').forEach((wrap) => {
+    const video = wrap.querySelector('video')!;
+    const button = wrap.querySelector('button')!;
+    let userPaused = reduce;
+    const sync = () => {
+      const paused = video.paused;
+      button.dataset.state = paused ? 'paused' : 'playing';
+      button.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+    };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    button.addEventListener('click', () => {
+      if (video.paused) { userPaused = false; video.play().catch(() => {}); }
+      else { userPaused = true; video.pause(); }
+    });
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !userPaused) video.play().catch(() => {});
+      else if (!entry.isIntersecting) video.pause();
+    }, { threshold: 0.4 }).observe(wrap);
+    sync();
+  });
+</script>
