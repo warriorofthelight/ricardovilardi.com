@@ -2,7 +2,7 @@
 
 ## Open items (from CLAUDE.md)
 - [ ] Email address for contact.
-- [ ] Factorial permission to show screens.
+- [x] Factorial permission to show screens (Ricardo, 2026-12-19).
 - [ ] Factorial case: problem, team, reasons for the three decisions, second lesson.
 - [ ] Odei design system: confirm component/variant counts and what existed before May 2026; pick screens; before/after of the table patterns.
 - [ ] Odei Purchases: replace any real supplier/price data in screenshots; set `ODEI_PASSWORD` and `COOKIE_SECRET` in Cloudflare.
@@ -26,3 +26,13 @@
 - [ ] Usage numbers, or why there are none.
 - [ ] What I'd do differently.
 - [ ] Approve the drafted intro sentence and first decision question.
+
+## From the Factorial Surveys case
+- [ ] Figma file/frame links for the cover and the three flows (export 2x WebP, redact real people and company data, fix "Mys surveys" typo).
+- [ ] Names of the three flows and three points for each.
+- [ ] Team.
+- [ ] One-sentence point for each section heading.
+- [ ] The problem: how surveys were created before, what went wrong, for whom.
+- [ ] Three key decisions: question, options, chosen, why.
+- [ ] Reuse table rows from the handoff file.
+- [ ] Two lessons for "What I'd do differently".

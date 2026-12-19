@@ -1,0 +1,97 @@
+---
+title: Surveys that HR teams write in a conversation
+company: Factorial
+summary: "Launched in October 2025 as one of the three launch capabilities of One, Factorial's AI agent. I left before launch; the screens are my final handoff and the live product differs in places."
+role: Senior Product Designer. Owned all three flows.
+timeline: Mar–Nov 2025
+team: "[PM, ENGINEERS, RESEARCHER]"
+status: Launched Oct 2025
+links:
+  - { label: Help center, href: "https://help.factorialhr.com/en_US/surveys-enps/how-to-use-the-surveys-functionality" }
+locked: false
+order: 2
+---
+import CaseSection from '../../components/case/CaseSection.astro';
+import WorkBlock from '../../components/case/WorkBlock.astro';
+import Decision from '../../components/case/Decision.astro';
+import ReuseTable from '../../components/case/ReuseTable.astro';
+import Placeholder from '../../components/Placeholder.astro';
+
+{/*
+  Content rules for this page (CLAUDE.md):
+  - No Factorial screens, UI or assets until Factorial gives permission (TODO.md).
+    Every image is a red slot. When cleared: fix the "Mys surveys" breadcrumb typo first.
+  - Never claim "first AI feature at Factorial". No adoption metrics.
+  - Ricardo left before launch: screens are his final handoff; the live product differs.
+  - The reuse table is a reconstruction; keep its caption word for word.
+  - No invented facts: missing ones stay as [BRACKETED] placeholders.
+*/}
+
+<CaseSection id="shipped" label="What shipped" title="[ONE SENTENCE: WHAT SHIPPED]">
+  <p>Surveys launched publicly in October 2025 as one of the three launch capabilities of One, Factorial's AI agent.</p>
+  <p>There are no adoption numbers here: I left Factorial before launch, so I don't have them. The screens on this page are my final handoff, and the live product differs in places.</p>
+  <p><Placeholder>[WHAT THE THREE FLOWS LET HR TEAMS AND EMPLOYEES DO, IN ONE OR TWO SENTENCES]</Placeholder></p>
+</CaseSection>
+
+<CaseSection id="problem" label="The problem" title="[ONE SENTENCE THAT SAYS THE PROBLEM]" tone="tint">
+  <p><Placeholder>[HOW HR TEAMS CREATED SURVEYS BEFORE]</Placeholder></p>
+  <p><Placeholder>[WHAT WENT WRONG WITH IT, AND FOR WHOM]</Placeholder></p>
+</CaseSection>
+
+<CaseSection id="work" label="The work" title="[ONE SENTENCE THAT SAYS THE POINT OF THE THREE FLOWS]">
+  <div>
+    <WorkBlock
+      title="[FLOW 1 NAME]"
+      media="[FLOW 1 SCREENSHOT, PENDING FACTORIAL PERMISSION]"
+      points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
+    />
+    <WorkBlock
+      title="[FLOW 2 NAME]"
+      media="[FLOW 2 SCREENSHOT, PENDING FACTORIAL PERMISSION]"
+      points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
+    />
+    <WorkBlock
+      title="[FLOW 3 NAME]"
+      media="[FLOW 3 SCREENSHOT, PENDING FACTORIAL PERMISSION]"
+      points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
+    />
+  </div>
+</CaseSection>
+
+<CaseSection id="decisions" label="Key decisions" title="[ONE SENTENCE THAT SAYS WHAT THE DECISIONS HAVE IN COMMON]" tone="tint">
+  <Decision
+    question="[DECISION 1: THE QUESTION]"
+    options="[OPTIONS CONSIDERED]"
+    chosen="[WHAT WAS CHOSEN]"
+    why="[WHY]"
+  />
+  <Decision
+    question="[DECISION 2: THE QUESTION]"
+    options="[OPTIONS CONSIDERED]"
+    chosen="[WHAT WAS CHOSEN]"
+    why="[WHY]"
+  />
+  <Decision
+    question="[DECISION 3: THE QUESTION]"
+    options="[OPTIONS CONSIDERED]"
+    chosen="[WHAT WAS CHOSEN]"
+    why="[WHY]"
+  />
+</CaseSection>
+
+<CaseSection id="reuse" label="Reuse" title="[ONE SENTENCE ON HOW THE SURVEY PATTERNS CARRY OVER]">
+  <ReuseTable
+    columns={['Part', 'Surveys', 'Performance reviews', 'Inventory requests']}
+    rows={[
+      { part: '[PART 1]', cells: ['[STATUS]', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
+      { part: '[PART 2]', cells: ['[STATUS]', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
+      { part: '[PART 3]', cells: ['[STATUS]', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
+    ]}
+    caption="Reconstructed in December 2026 from my final handoff file. 'Reuse' and 'Adapt' show the plan, not what Factorial built after I left."
+  />
+</CaseSection>
+
+<CaseSection id="differently" label="What I'd do differently" title="[ONE SENTENCE THAT SAYS THE LESSONS]" tone="ink">
+  <p><Placeholder>[FIRST LESSON, AND WHY]</Placeholder></p>
+  <p><Placeholder>[SECOND LESSON, AND WHY]</Placeholder></p>
+</CaseSection>
