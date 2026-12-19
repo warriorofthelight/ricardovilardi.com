@@ -22,12 +22,12 @@
   --placeholder-bg: #FDECEA;
 
   /* type */
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif; /* H1 only */
-  --font-display: Inter, system-ui, sans-serif;  /* H2, H3, figures */
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-display: var(--font-serif);  /* H1, H2, H3, key figures: Instrument Serif 400 */
   --font-body: Inter, system-ui, sans-serif;
   --h1: clamp(46px, 6.6vw, 96px);   /* serif 400, line-height 1, letter-spacing -0.015em */
-  --h2: clamp(30px, 3.6vw, 52px);   /* 500, line-height 1.04, letter-spacing -0.035em */
-  --h3: clamp(23px, 2.2vw, 32px);   /* 500, line-height 1.12, letter-spacing -0.025em */
+  --h2: clamp(36px, 4.4vw, 64px);   /* serif 400, line-height 1.02, letter-spacing -0.01em */
+  --h3: clamp(27px, 2.7vw, 40px);   /* serif 400, line-height 1.08, letter-spacing -0.005em */
   --lead: clamp(18px, 1.45vw, 21px);/* intros, line-height 1.4 */
   --body: 17px;                     /* line-height 1.55 */
   --small: 15px;

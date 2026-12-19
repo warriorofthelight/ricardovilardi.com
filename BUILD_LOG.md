@@ -70,3 +70,7 @@ Feeds the `/how-i-built-this` page. Keep it honest and specific.
 
 **Rejected / fixed by hand**
 - _(none yet)_
+
+**Follow-up the same day (Ricardo)**
+- After seeing the first pass, Ricardo asked for Instrument Serif on more than the H1: the "20+" figures, "Selected work", the case card titles, "From art direction to product design" and the contact heading. Claude applied it to every H2, H3 and key figure on the home page and case template, so the rule stays one rule: `--font-display` now points to the serif.
+- Serif sizes bumped because Instrument Serif reads smaller than Inter at the same size: `--h2` 36–64px, `--h3` 27–40px; home figures now at `--h1` size.

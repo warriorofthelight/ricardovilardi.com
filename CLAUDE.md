@@ -14,7 +14,7 @@ This site is also evidence that Ricardo builds what he designs. Ricardo makes th
 - Case studies are **MDX** in an Astro content collection: `src/content/work/*.mdx`.
 - Hosting: **Cloudflare Pages**, connected to a private GitHub repo. Push to `main` deploys production; every other branch gets a preview URL.
 - Password protection: a **Cloudflare Pages Function** (see "Locked pages").
-- Fonts: Google Fonts, Instrument Serif (400, H1 only) and Inter (400, 500, 600), `display=swap`.
+- Fonts: Google Fonts, Instrument Serif (400: headings and key figures) and Inter (400, 500, 600), `display=swap`.
 
 Keep dependencies minimal. Before adding a package, say why and wait for a yes.
 
@@ -30,7 +30,7 @@ npx wrangler pages dev dist   # test the build WITH Pages Functions (needed for 
 
 ## Design tokens
 
-Restyled 2026-12-19 on Ricardo's request: a quieter, neutral system that takes its principles (not its code, copy or assets) from a reference portfolio, with Instrument Serif for H1s. Source of truth is `src/styles/tokens.css`. Do not invent new colours or sizes; add a token if something is missing and tell Ricardo.
+Restyled 2026-12-19 on Ricardo's request: a quieter, neutral system that takes its principles (not its code, copy or assets) from a reference portfolio, with Instrument Serif for headings and key figures. Source of truth is `src/styles/tokens.css`. Do not invent new colours or sizes; add a token if something is missing and tell Ricardo.
 
 ```css
 :root {
@@ -51,12 +51,12 @@ Restyled 2026-12-19 on Ricardo's request: a quieter, neutral system that takes i
   --placeholder-bg: #FDECEA;
 
   /* type */
-  --font-serif: 'Instrument Serif', Georgia, serif;  /* H1 only */
-  --font-display: Inter, system-ui, sans-serif;      /* H2, H3, figures */
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-display: var(--font-serif);  /* H1, H2, H3, key figures */
   --font-body: Inter, system-ui, sans-serif;
   --h1: clamp(46px, 6.6vw, 96px);   /* serif 400, line-height 1, letter-spacing -0.015em */
-  --h2: clamp(30px, 3.6vw, 52px);   /* 500, line-height 1.04, letter-spacing -0.035em */
-  --h3: clamp(23px, 2.2vw, 32px);   /* 500, line-height 1.12, letter-spacing -0.025em */
+  --h2: clamp(36px, 4.4vw, 64px);   /* serif 400, line-height 1.02, letter-spacing -0.01em */
+  --h3: clamp(27px, 2.7vw, 40px);   /* serif 400, line-height 1.08, letter-spacing -0.005em */
   --lead: clamp(18px, 1.45vw, 21px);/* intros, line-height 1.4 */
   --body: 17px;                     /* line-height 1.55 */
   --small: 15px;
@@ -78,7 +78,7 @@ Restyled 2026-12-19 on Ricardo's request: a quieter, neutral system that takes i
 ```
 
 Rules:
-- H1 in `--font-serif` (Instrument Serif, 400). H2/H3 in `--font-display` (Inter 500, tight tracking), everything else in `--font-body`. Sentence case everywhere; small labels (eyebrows, meta, figure labels) may be uppercase at `--caption` with 0.08em tracking.
+- H1, H2, H3 and key figures in `--font-display` (Instrument Serif, 400); everything else in `--font-body` (Inter). Sentence case everywhere; small labels (eyebrows, meta, figure labels) may be uppercase at `--caption` with 0.08em tracking.
 - One accent colour. No gradients, no emoji, no decorative accent bars.
 - Mostly white bands with lots of air; screenshots sit in `--tint` panels (`--radius-panel`), inset from the top and bleeding off the bottom edge. Work rows are split 5/7 and alternate sides. The contact band and next-case band are `--ink` with rounded top corners. Content sits in a `--max` container.
 - Primary buttons are `--ink` with `--radius-button`; hover goes to `--accent`. Motion is slow and soft (`--ease`, 300–900ms) and off under `prefers-reduced-motion`.
