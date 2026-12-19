@@ -1,16 +1,26 @@
 ---
 // One part of the work: a screenshot (or a red slot until it exists) and three bullets.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import MediaSlot from '../MediaSlot.astro';
 import Text from '../Text.astro';
 interface Props {
   title: string;
   media: string; // label for the missing-image slot
+  image?: ImageMetadata; // screenshot, once it exists (2x export)
+  alt?: string;
   points: string[];
 }
-const { title, media, points } = Astro.props;
+const { title, media, image, alt, points } = Astro.props;
 ---
 <article class="block">
-  <div class="block__media panel"><MediaSlot label={media} /></div>
+  <div class="block__media panel">
+    {image && alt ? (
+      <Image class="block__img" src={image} alt={alt} width={Math.round(image.width / 2)} widths={[Math.round(image.width / 2), image.width]} sizes="(min-width: 900px) 60vw, 100vw" />
+    ) : (
+      <MediaSlot label={media} />
+    )}
+  </div>
   <div class="block__text">
     <h3><Text value={title} /></h3>
     <ul>
@@ -33,6 +43,19 @@ const { title, media, points } = Astro.props;
     inset: 12% -1px -1px 10%;
     aspect-ratio: auto;
     border-bottom-right-radius: 0;
+    box-shadow: var(--shadow-media);
+  }
+  /* Real screenshot: whole width visible, inset top-left, flush with the panel's
+     bottom-right edge so it reads as bleeding off the panel. */
+  .block__media:has(.block__img) { aspect-ratio: auto; padding: 8% 0 0 10%; }
+  .block__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: var(--radius-media) 0 0 0;
     box-shadow: var(--shadow-media);
   }
   .block__text { display: grid; gap: 18px; align-content: start; }

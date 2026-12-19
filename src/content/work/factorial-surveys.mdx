@@ -10,17 +10,23 @@ links:
   - { label: Help center, href: "https://help.factorialhr.com/en_US/surveys-enps/how-to-use-the-surveys-functionality" }
 locked: false
 order: 2
+cover: ./img/factorial-surveys/cover.webp
+coverAlt: "Survey editor with the One chat open on the right. One has created the sections and the single choice, multiple choice and rating questions, and the editor shows the first section, Access to Opportunities."
 ---
 import CaseSection from '../../components/case/CaseSection.astro';
 import WorkBlock from '../../components/case/WorkBlock.astro';
 import Decision from '../../components/case/Decision.astro';
 import ReuseTable from '../../components/case/ReuseTable.astro';
 import Placeholder from '../../components/Placeholder.astro';
+import createImg from './img/factorial-surveys/create.webp';
+import answerImg from './img/factorial-surveys/answer.webp';
+import resultsImg from './img/factorial-surveys/results.webp';
 
 {/*
   Content rules for this page (CLAUDE.md):
-  - Factorial gave permission to show screens (2026-12-19). Before adding one: fix the
-    "Mys surveys" breadcrumb typo and replace real people and company data.
+  - Factorial gave permission to show screens (2026-12-19). Screens come from Ricardo's
+    Figma file "Surveys Q3" (handoff prototype). The "Mys surveys" typo is fixed in answer.webp.
+    Flow names follow the file's three sections. Sample data in the file is fictional.
   - Never claim "first AI feature at Factorial". No adoption metrics.
   - Ricardo left before launch: screens are his final handoff; the live product differs.
   - The reuse table is a reconstruction; keep its caption word for word.
@@ -41,18 +47,24 @@ import Placeholder from '../../components/Placeholder.astro';
 <CaseSection id="work" label="The work" title="[ONE SENTENCE THAT SAYS THE POINT OF THE THREE FLOWS]">
   <div>
     <WorkBlock
-      title="[FLOW 1 NAME]"
+      title="Creation, for HR admins"
       media="[FLOW 1 SCREENSHOT FROM FIGMA]"
+      image={createImg}
+      alt="The One chat on the right, after the HR admin says 'Sure, let's start creating'. It lists its steps: creating sections, setting multiple and single choice questions, adding descriptions and rating questions. The page on the left shows 'Creating survey…'."
       points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
     />
     <WorkBlock
-      title="[FLOW 2 NAME]"
+      title="Answering, for employees"
       media="[FLOW 2 SCREENSHOT FROM FIGMA]"
+      image={answerImg}
+      alt="An employee answering a survey. A questionnaire outline on the left, one single choice question in the centre with a Continue button, an Anonymous label at the top, and progress at 3 of 7 at the bottom."
       points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
     />
     <WorkBlock
-      title="[FLOW 3 NAME]"
+      title="Data exploration, for HR and managers"
       media="[FLOW 3 SCREENSHOT FROM FIGMA]"
+      image={resultsImg}
+      alt="Responses tab of an active monthly survey. Filters for team, workplace, legal entity and manager, and a table with one row per participant showing status and answers to each question."
       points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
     />
   </div>

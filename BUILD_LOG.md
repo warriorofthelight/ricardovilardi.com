@@ -79,3 +79,21 @@ Feeds the `/how-i-built-this` page. Keep it honest and specific.
 - Ricardo added his photo to the nav, left of his name, the same size and shape as the menu button. He also supplied a nested-corner rule for the nav and the whole site: share the centre (inner = outer − gap, border included), never below half the outer radius, and at 24px or more the inner shape keeps its own radius. Claude turned it into tokens (`--radius-nav`, `--nav-pad`, `--radius-nav-inner` = 12px, `--radius-nav-row` = 10px, `--radius-step-n` = 7px) and a CLAUDE.md rule. Effects: avatar and menu button are 48px rounded squares at 12px inside the 20px nav; menu rows 10px; diagram step numbers went from circles to 7px squares. Panels (28px) with media inset 20px+ already matched (14px). Focus rings no longer force a 4px corner, so they follow each shape. Photo: resized to 192px source; Astro serves it as WebP at 1x and 2x.
 - Ricardo asked for "Ricardo Vilardi" in the nav to be set in Instrument Serif, and for a sun/moon toggle left of the menu button to switch light/dark. There was no dark palette, so Claude proposed one: near-black page (#0F1012), slightly lighter tint and raised surfaces, light text, and the light blue (#9DB0FF) as the accent because the brand blue fails contrast on dark. All text pairs checked in both modes (lowest 6.0:1). Default follows the system; the toggle's choice is saved; an inline head script sets the theme before first paint to avoid a flash. Refactor needed: `--ink` was doubling as the dark-band and button colour, so Claude added `--surface-dark`, `--surface-raised`, `--button-bg/fg`, `--on-accent`, `--ink-fixed`. The toggle is the same 48px rounded square as the menu button (12px nested radius).
 - Ricardo asked for the theme toggle to be icon-only, with no background. It keeps a 48px target and the 12px radius for its focus ring.
+
+## 2026-12-19 — Factorial Surveys case
+
+**Built**
+- `/work/factorial-surveys` from the shared case template, on top of the restyle branch (serif headings, nested corners, dark mode).
+- New `ReuseTable` component for the Surveys → Performance reviews → Inventory requests table, with the required "Reconstructed in December 2026…" caption word for word. Rows are placeholders until they come from the handoff file.
+- `WorkBlock` now takes a real screenshot: the whole screen shows, inset top-left and flush with the panel's bottom-right edge. Served as WebP at 1x and 2x.
+
+**Decisions by Ricardo**
+- Factorial gave permission to show screens. Ricardo pointed Claude at his Figma handoff file ("Surveys Q3") and let it pick.
+
+**What Claude picked (for Ricardo to confirm)**
+- Cover: the survey editor with the One chat open after it built the survey. Flows, named after the file's three sections: Creation (One chat building the survey), Answering (employee answering a single choice question), Data exploration (Responses table).
+- Exported at 2x from Figma, cleaned the window corners, WebP 60–185 KB each.
+- Fixed the "Mys surveys" breadcrumb typo in the employee screen by shifting the pixels after "My" left. The Figma file itself was not changed.
+- Sample data in the file is fictional (Participant 1…, "My Custom Survey Q3/25"). The signed-in user in the sidebar is named "Alicia Keys", which is fictional here but a real person's name.
+
+**Still placeholders:** team, section sentences, the problem, three points per flow, three decisions, reuse rows, two lessons.

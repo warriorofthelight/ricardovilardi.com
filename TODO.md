@@ -28,8 +28,8 @@
 - [ ] Approve the drafted intro sentence and first decision question.
 
 ## From the Factorial Surveys case
-- [ ] Figma file/frame links for the cover and the three flows (export 2x WebP, redact real people and company data, fix "Mys surveys" typo).
-- [ ] Names of the three flows and three points for each.
+- [ ] Confirm the screens Claude picked from "Surveys Q3" (cover + one per flow) and the flow names taken from the file's sections.
+- [ ] Three points for each flow.
 - [ ] Team.
 - [ ] One-sentence point for each section heading.
 - [ ] The problem: how surveys were created before, what went wrong, for whom.
