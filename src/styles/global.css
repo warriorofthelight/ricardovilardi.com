@@ -2,7 +2,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-space); }
 
 body {
   margin: 0;
@@ -152,7 +152,7 @@ a:hover { color: var(--accent-hover); }
 .skip-link {
   position: absolute;
   left: 16px; top: -100px;
-  z-index: 10;
+  z-index: 40;
 }
 .skip-link:focus { top: 16px; }
 

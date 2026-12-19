@@ -22,7 +22,7 @@ import MediaSlot from '../MediaSlot.astro';
 </section>
 
 <style>
-  .hero { padding-top: clamp(64px, 9vw, 136px); padding-bottom: calc(var(--section) / 2); }
+  .hero { padding-top: calc(var(--nav-space) + clamp(40px, 7vw, 112px)); padding-bottom: calc(var(--section) / 2); }
   .hero__inner { display: grid; gap: clamp(48px, 7vw, 96px); }
   .hero__text { display: grid; gap: 28px; }
   .hero h1 { max-width: 13.5em; }

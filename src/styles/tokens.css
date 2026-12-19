@@ -41,6 +41,7 @@
   --max: 1280px;
   --gutter: clamp(20px, 5vw, 64px);
   --section: clamp(88px, 10vw, 152px);  /* vertical padding of a band */
+  --nav-space: 80px;   /* room under the fixed top nav */
 
   /* motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

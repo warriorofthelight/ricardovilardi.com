@@ -70,6 +70,7 @@ Restyled 2026-12-19 on Ricardo's request: a quieter, neutral system that takes i
   --max: 1280px;
   --gutter: clamp(20px, 5vw, 64px);
   --section: clamp(88px, 10vw, 152px);  /* 72px under 600px */
+  --nav-space: 80px;   /* room under the fixed top nav */
 
   /* motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -82,7 +83,8 @@ Rules:
 - One accent colour. No gradients, no emoji, no decorative accent bars.
 - Mostly white bands with lots of air; screenshots sit in `--tint` panels (`--radius-panel`), inset from the top and bleeding off the bottom edge. Work rows are split 5/7 and alternate sides. The contact band and next-case band are `--ink` with rounded top corners. Content sits in a `--max` container.
 - Primary buttons are `--ink` with `--radius-button`; hover goes to `--accent`. Motion is slow and soft (`--ease`, 300–900ms) and off under `prefers-reduced-motion`.
-- Do not copy the reference site's code, copy or distinctive assets (gradient orbs, inline photo/icon tiles in the H1, floating pill nav, mono labels).
+- Nav: fixed at the top as two frosted panels (name + Work + About on the left, LinkedIn + Let's talk on the right), `--radius-button`+4px corners, slightly more solid once scrolled. Under 720px, Work/About/LinkedIn move into a menu button. Ricardo chose this reference-style nav on 2026-12-19.
+- Do not copy the reference site's code, copy or distinctive assets (gradient orbs, inline photo/icon tiles in the H1, mono labels).
 - Key figures (metrics) are set large in `--font-display`, in `--accent` (or `--accent-on-dark` on dark bands).
 - Product screenshots: `--radius-media`, 1px `--line` border, never upscaled past their pixel size.
 - Accessibility: real `<a>` and `<button>`, visible focus, 44px targets, alt text on every screenshot, contrast 4.5:1. Respect `prefers-reduced-motion`.
