@@ -1,0 +1,61 @@
+---
+const linkedin = 'https://www.linkedin.com/in/ricardovilardi/';
+---
+<header class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a class="nav__name" href="/">Ricardo Vilardi</a>
+    <ul class="nav__links">
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href={linkedin} rel="me noopener">LinkedIn</a></li>
+      <li><a class="button" href="/#contact">Let's talk</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 12px;
+  }
+  .nav__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--ink);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav__links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 4px 20px;
+    flex-wrap: wrap;
+  }
+  .nav__links a:not(.button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-2);
+    font-size: var(--small);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .nav__links a:not(.button):hover { color: var(--accent); text-decoration: underline; }
+
+  @media (max-width: 599px) {
+    .nav__links { gap: 4px 16px; }
+    .nav__links .button { padding-inline: 16px; }
+  }
+</style>

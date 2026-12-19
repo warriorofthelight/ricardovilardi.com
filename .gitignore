@@ -1,0 +1,17 @@
+# build output
+dist/
+.astro/
+.wrangler/
+
+# dependencies
+node_modules/
+
+# secrets: never commit. Real values live in Cloudflare Pages env vars.
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# logs / OS
+npm-debug.log*
+.DS_Store

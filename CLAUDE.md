@@ -1,0 +1,211 @@
+# Ricardo Vilardi — portfolio site
+
+Personal portfolio of Ricardo Vilardi, Senior Product Designer (Valencia, Spain).
+Positioning: **complex B2B software and the systems underneath it** — workflows, design systems, AI built into both.
+
+This site is also evidence that Ricardo builds what he designs. Ricardo makes the decisions; Claude implements, proposes and explains. When a choice is a design or content decision, ask him instead of deciding.
+
+---
+
+## Stack
+
+- **Astro** (static output). No React/Vue unless a component truly needs client-side state.
+- Plain CSS with custom properties in `src/styles/tokens.css` and `src/styles/global.css`. No Tailwind.
+- Case studies are **MDX** in an Astro content collection: `src/content/work/*.mdx`.
+- Hosting: **Cloudflare Pages**, connected to a private GitHub repo. Push to `main` deploys production; every other branch gets a preview URL.
+- Password protection: a **Cloudflare Pages Function** (see "Locked pages").
+- Fonts: Google Fonts, Space Grotesk (500, 700) and Inter (400, 500, 600), `display=swap`.
+
+Keep dependencies minimal. Before adding a package, say why and wait for a yes.
+
+## Commands
+
+```
+npm run dev        # local dev server
+npm run build      # static build into dist/
+npx wrangler pages dev dist   # test the build WITH Pages Functions (needed for the password)
+```
+
+---
+
+## Design tokens
+
+Taken from the approved design canvas. Do not invent new colours or sizes; add a token if something is missing and tell Ricardo.
+
+```css
+:root {
+  /* colour */
+  --ink: #0E1014;          /* text, dark bands */
+  --ink-2: #3A3F4A;        /* body secondary */
+  --muted: #5A606C;        /* labels, captions */
+  --line: #DCE0F0;         /* borders on light */
+  --bg: #FFFFFF;
+  --tint: #F2F4FF;         /* light bands, chips */
+  --accent: #2B45E8;       /* links, primary buttons, key figures */
+  --accent-hover: #1A2FB8;
+  --on-dark: #FFFFFF;
+  --on-dark-2: #C9CEDA;    /* body on dark */
+  --on-dark-muted: #9AA1B2;
+  --accent-on-dark: #9DB0FF;
+
+  /* type */
+  --font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --h1: clamp(40px, 5vw, 60px);   /* line-height 1.03, letter-spacing -0.02em */
+  --h2: clamp(32px, 3.4vw, 44px); /* line-height 1.05 */
+  --h3: clamp(24px, 2.4vw, 34px); /* line-height 1.08 */
+  --body: 17px;                    /* line-height 1.55 */
+  --small: 15px;
+  --caption: 13px;                 /* never smaller */
+
+  /* shape & space */
+  --radius-card: 24px;
+  --radius-media: 14px;
+  --radius-pill: 999px;
+  --max: 1240px;
+  --gutter: 32px;                  /* 16px under 600px */
+  --section: 80px;                 /* vertical padding of a band; 56px on mobile */
+}
+```
+
+Rules:
+- Headings in `--font-display`, everything else in `--font-body`. Sentence case everywhere.
+- One accent colour. No gradients, no emoji, no decorative accent bars.
+- Full-width bands alternate white / `--tint` / `--ink`; content sits in a `--max` container.
+- Key figures (metrics) are set large in `--font-display`, in `--accent` (or `--accent-on-dark` on dark bands).
+- Product screenshots: `--radius-media`, 1px `--line` border, never upscaled past their pixel size.
+- Accessibility: real `<a>` and `<button>`, visible focus, 44px targets, alt text on every screenshot, contrast 4.5:1. Respect `prefers-reduced-motion`.
+- Must work at 360px wide with no horizontal scroll.
+
+---
+
+## Site map
+
+| Route | Status | Source |
+|---|---|---|
+| `/` | public | home |
+| `/work/factorial-surveys` | public | `src/content/work/factorial-surveys.mdx` |
+| `/work/odei-design-system` | public | `src/content/work/odei-design-system.mdx` |
+| `/work/glassdoor-community` | public | `src/content/work/glassdoor-community.mdx` |
+| `/work/odei-purchases` | **LOCKED** (password) | see "Locked pages" |
+| `/how-i-built-this` | public | built from `BUILD_LOG.md` |
+| `/404` | public | |
+
+Earlier work (Portview, Bridge International, Almalibre, Reebok) is a compact row on the home page linking to the old Framer pages for now. No case pages for them yet.
+
+### Case study frontmatter
+
+```yaml
+title: Surveys that HR teams write in a conversation
+company: Factorial
+summary: One or two sentences for cards.
+role: Senior Product Designer. Owned all three flows.
+timeline: Mar–Nov 2025
+team: "[PM, engineers, researcher]"
+status: Launched Oct 2025
+links:
+  - { label: Help center, href: "https://help.factorialhr.com/en_US/surveys-enps/how-to-use-the-surveys-functionality" }
+locked: false
+order: 2
+cover: ./img/cover.png
+coverAlt: ...
+```
+
+### Case study section order
+
+1. Hero: company line, H1, one-paragraph intro, meta row (role, timeline, team, status/links).
+2. Cover image band.
+3. **What shipped / Impact** — numbers only if they are real and sourced. If there are none, say what shipped and why there are no numbers.
+4. The problem.
+5. The work — one block per flow or part, each with a screenshot and 3 bullets.
+6. Key decisions — each as: the question, the options considered, what was chosen, why.
+7. A system or reuse section where it applies.
+8. What I'd do differently.
+9. Next case link + footer.
+
+Headings follow the pattern "Label. A sentence that says the point." where it reads naturally.
+
+---
+
+## Home page content
+
+- Nav: Ricardo Vilardi · Work · About · LinkedIn · Let's talk (button).
+- Eyebrow: "Senior Product Designer · Valencia"
+- H1: "I design complex B2B software, and the systems underneath it."
+- Intro: "Construction software at Odei, AI-built surveys at Factorial, time management at PeopleForce, community at Glassdoor. I turn messy, multi-step workflows into consistent patterns that teams and AI can build on."
+- Hero image: Factorial survey editor screenshot.
+- Figures row: 20+ years in design and art direction · 4 B2B products: construction, HR, time, community · 4 countries worked across: Brazil, Spain, Czech Republic, United States · NN/g certified in UX management and interaction design.
+- Selected work, in this order:
+  1. **Odei Purchases** (locked) — "From scope to signed contract: purchasing for construction projects". No screenshot on the home page: use the 5-step diagram (Define the scope → Invite suppliers → Collect quotes → Compare and pick the winners → Prepare the contracts). Badge "Password-protected case study" + "Ask for access" link to contact.
+  2. **Factorial Surveys** — screenshot of the employee answering view.
+  3. **Odei design system** — "A design system that AI can contribute to". Figures: ~120 components organised, ~2,000 variants (TO CONFIRM with Ricardo). Four points: one way to create and edit; a review lane for AI components; redesigned settings; framework pages.
+  4. **Glassdoor Community** (dark card) — +10% comments created (social-proof labels), +5% (new composer). Caption: "Directional results from A/B tests." Ricardo was part of the design team, not the sole designer — keep that wording.
+  5. **PeopleForce** — "Leading design for the Time module" (overtime management, time labels). Badge "Case study in progress". No screens.
+  6. Earlier work row.
+- About: "From art direction to product design" + career table (PeopleForce 2025–now; Odei 2026 freelance; Factorial 2025; Glassdoor 2023–2025; Fishbowl 2022–2023; Wam Global 2021–2022; agencies incl. Ogilvy 2009–2021).
+- Contact band: "Building complex B2B software? Let's talk." Email: `[YOUR EMAIL]` (show the address as text too, not only a mailto). LinkedIn: https://www.linkedin.com/in/ricardovilardi/
+
+---
+
+## Content rules (important)
+
+- **Never invent facts, metrics, quotes, team names or results.** Missing facts stay as visible `[BRACKETED PLACEHOLDERS]` styled in red, and the build must list them (see "Checks").
+- Factorial Surveys:
+  - Launched publicly in October 2025 as one of the three launch capabilities of One (Factorial's AI agent). Ricardo left before launch: say so, and state that screens are his final handoff and the live product differs in places. No adoption metrics.
+  - Never claim "first AI feature at Factorial".
+  - The reuse table (Surveys → Performance reviews → Inventory requests) is a **reconstruction** from the handoff file. Keep the caption: "Reconstructed in December 2026 from my final handoff file. 'Reuse' and 'Adapt' show the plan, not what Factorial built after I left."
+  - Fix before using screenshots: the "Mys surveys" breadcrumb typo.
+- Odei Purchases: not shipped, under development. Locked page only.
+- Odei design system: public. Show components and rules, **never a full feature screen built from them**.
+- Glassdoor: metrics are directional A/B results; keep that qualifier.
+
+## Never publish (outside the locked folder, or at all)
+
+- Any Odei Purchases screen, flow, or wording that describes its specific features (line-by-line comparison, split awards, AI supplier matching) — locked page only.
+- Real supplier, client, company, VAT, address, price or project data — anywhere, including the locked page. Replace with clearly fake data before export.
+- AI-generated Odei components that belong to unreleased features (e.g. "suppliers-01-new · Match", activity/machine/collaborator/work-order cards).
+- Factorial screens until Ricardo confirms he may show them (tracked in `TODO.md`).
+- Secrets: the Odei password and cookie secret live only in Cloudflare environment variables, never in the repo, never in client-side code.
+
+---
+
+## Locked pages (Odei Purchases)
+
+Goal: the page and its images are only ever sent to someone who entered the password. A client-side overlay is NOT acceptable (view-source bypasses it).
+
+Implementation:
+- Everything for the case lives under one path: the page at `/work/odei-purchases/` and its images under `/work/odei-purchases/img/` (not in `/public/images`, not in a shared folder).
+- `functions/work/odei-purchases/_middleware.js` runs on every request under that path:
+  - If a valid signed cookie is present → `return context.next()`.
+  - Else, on `POST` with the right password (compare in constant time against `env.ODEI_PASSWORD`) → set an HttpOnly, Secure, SameSite=Lax cookie, signed with HMAC-SHA256 using `env.COOKIE_SECRET`, expiry 7 days, path `/work/odei-purchases`; redirect to the page.
+  - Else → return a small branded password form (same tokens as the site), status 401, with `X-Robots-Tag: noindex`.
+- Exclude the route from the sitemap; add `<meta name="robots" content="noindex">` to the page; no links to its images from any public page; no Open Graph image from it.
+- Local test: `npx wrangler pages dev dist` with a `.dev.vars` file (gitignored) holding test values.
+- Before sharing the link, test in a private window: page, an image URL directly, and a wrong password.
+
+---
+
+## Working agreements
+
+- Small steps: one section or component per change, then show it running.
+- Ask before: adding a dependency, changing tokens, changing copy, deleting content.
+- After each session, append to `BUILD_LOG.md`: date, what was built, the decision Ricardo made, anything he rejected or fixed by hand and why. This feeds the `/how-i-built-this` page — keep it honest and specific.
+- Images: export from Figma at 2x, convert to WebP, max ~300 KB each; use Astro's image component with width/height to avoid layout shift.
+- Commit messages in English, imperative ("Add Factorial case hero").
+
+## Checks before every deploy
+
+- `npm run build` passes with no warnings.
+- A script (`npm run check:placeholders`) lists every `[BRACKETED]` placeholder still in `src/` — fine on previews, must be empty before sharing the site widely.
+- No file under `public/` or outside `/work/odei-purchases/` contains Odei Purchases material.
+- Lighthouse on home and one case: performance ≥ 90, accessibility ≥ 95.
+- Check at 360px, 768px and 1440px.
+
+## Open items (keep in TODO.md)
+
+- [ ] Email address for contact.
+- [ ] Factorial permission to show screens.
+- [ ] Factorial case: problem, team, reasons for the three decisions, second lesson.
+- [ ] Odei design system: confirm component/variant counts and what existed before May 2026; pick screens; before/after of the table patterns.
+- [ ] Odei Purchases: replace any real supplier/price data in screenshots; set `ODEI_PASSWORD` and `COOKIE_SECRET` in Cloudflare.
+- [ ] Domain (Cloudflare Registrar) and email routing.

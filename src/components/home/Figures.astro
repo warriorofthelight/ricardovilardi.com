@@ -1,0 +1,38 @@
+---
+const figures = [
+  { value: '20+', label: 'years in design and art direction' },
+  { value: '4', label: 'B2B products: construction, HR, time, community' },
+  { value: '4', label: 'countries worked across: Brazil, Spain, Czech Republic, United States' },
+  { value: 'NN/g', label: 'certified in UX management and interaction design' },
+];
+---
+<section class="band band--tint" aria-label="In numbers">
+  <div class="container">
+    <ul class="figures">
+      {figures.map((f) => (
+        <li class="figure">
+          <span class="figure__value">{f.value}</span>
+          <span class="figure__label">{f.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .figures {
+    list-style: none;
+    display: grid;
+    gap: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+  .figure { display: grid; gap: 8px; align-content: start; }
+  .figure__value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--h2);
+    line-height: 1.05;
+    color: var(--accent);
+  }
+  .figure__label { color: var(--ink-2); font-size: var(--small); }
+</style>

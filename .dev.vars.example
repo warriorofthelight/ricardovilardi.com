@@ -1,0 +1,5 @@
+# Copy to .dev.vars (gitignored) for `npx wrangler pages dev dist`.
+# Local test values only. Production values are set in Cloudflare Pages
+# as encrypted environment variables and never committed.
+ODEI_PASSWORD=local-test-password
+COOKIE_SECRET=replace-with-a-long-random-local-string

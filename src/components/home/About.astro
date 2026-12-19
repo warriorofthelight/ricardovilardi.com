@@ -1,0 +1,50 @@
+---
+import Placeholder from '../Placeholder.astro';
+
+const career = [
+  { years: '2025–now', company: 'PeopleForce' },
+  { years: '2026', company: 'Odei (freelance)' },
+  { years: '2025', company: 'Factorial' },
+  { years: '2023–2025', company: 'Glassdoor' },
+  { years: '2022–2023', company: 'Fishbowl' },
+  { years: '2021–2022', company: 'Wam Global' },
+  { years: '2009–2021', company: 'Agencies, including Ogilvy' },
+];
+---
+<section class="band band--tint" id="about" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__text">
+      <h2 id="about-title">From art direction to product design</h2>
+      <p><Placeholder>[ABOUT PARAGRAPH]</Placeholder></p>
+    </div>
+    <table class="career">
+      <caption class="visually-hidden">Career</caption>
+      <thead class="visually-hidden">
+        <tr><th scope="col">Years</th><th scope="col">Company</th></tr>
+      </thead>
+      <tbody>
+        {career.map((row) => (
+          <tr>
+            <td class="career__years">{row.years}</td>
+            <th scope="row" class="career__company">{row.company}</th>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .about { display: grid; gap: 40px; }
+  .about__text { display: grid; gap: 20px; align-content: start; color: var(--ink-2); }
+  .about__text h2 { color: var(--ink); }
+  @media (min-width: 900px) {
+    .about { grid-template-columns: 1fr 1fr; gap: 64px; }
+  }
+  .career { width: 100%; border-collapse: collapse; }
+  .career tr { border-bottom: 1px solid var(--line); }
+  .career tr:first-child { border-top: 1px solid var(--line); }
+  .career td, .career th { padding: 14px 0; text-align: left; vertical-align: baseline; }
+  .career__years { width: 9.5em; color: var(--muted); font-size: var(--small); font-variant-numeric: tabular-nums; }
+  .career__company { font-weight: 600; color: var(--ink); }
+</style>

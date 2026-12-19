@@ -1,0 +1,8 @@
+---
+// Stand-in for a screenshot that is not available or not cleared to show yet.
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<div class="media-slot" role="img" aria-label={`Image to come: ${label}`}>
+  <span>{label}</span>
+</div>

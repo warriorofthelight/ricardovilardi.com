@@ -1,0 +1,47 @@
+/* Design tokens from the approved design canvas. Do not invent new values:
+   add a token here and tell Ricardo. */
+:root {
+  /* colour */
+  --ink: #0E1014;
+  --ink-2: #3A3F4A;
+  --muted: #5A606C;
+  --line: #DCE0F0;
+  --bg: #FFFFFF;
+  --tint: #F2F4FF;
+  --accent: #2B45E8;
+  --accent-hover: #1A2FB8;
+  --on-dark: #FFFFFF;
+  --on-dark-2: #C9CEDA;
+  --on-dark-muted: #9AA1B2;
+  --accent-on-dark: #9DB0FF;
+
+  /* ADDED (needs Ricardo's OK): red for visible bracketed placeholders.
+     #B3261E on #FDECEA is ~6:1. Dev-only styling; must be gone before sharing widely. */
+  --placeholder: #B3261E;
+  --placeholder-bg: #FDECEA;
+
+  /* type */
+  --font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --h1: clamp(40px, 5vw, 60px);
+  --h2: clamp(32px, 3.4vw, 44px);
+  --h3: clamp(24px, 2.4vw, 34px);
+  --body: 17px;
+  --small: 15px;
+  --caption: 13px;
+
+  /* shape & space */
+  --radius-card: 24px;
+  --radius-media: 14px;
+  --radius-pill: 999px;
+  --max: 1240px;
+  --gutter: 32px;
+  --section: 80px;
+}
+
+@media (max-width: 599px) {
+  :root {
+    --gutter: 16px;
+    --section: 56px;
+  }
+}
