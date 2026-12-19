@@ -179,7 +179,7 @@ const links = [
 
   .rnav__actions { display: flex; align-items: center; gap: 6px; flex: none; }
 
-  /* Theme toggle: same 48px rounded square as the menu button, quiet fill. */
+  /* Theme toggle: icon only, 48px target; the focus ring keeps the nested radius. */
   .rnav__theme {
     display: grid;
     place-items: center;
@@ -187,7 +187,7 @@ const links = [
     height: 48px;
     border: 0;
     border-radius: var(--radius-nav-inner);
-    background: var(--tint);
+    background: transparent;
     color: var(--ink);
     cursor: pointer;
   }
