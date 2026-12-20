@@ -18,6 +18,7 @@ import WorkBlock from '../../components/case/WorkBlock.astro';
 import Decision from '../../components/case/Decision.astro';
 import CompareVideos from '../../components/case/CompareVideos.astro';
 import StepScreens from '../../components/case/StepScreens.astro';
+import Stories from '../../components/case/Stories.astro';
 import ReuseTable from '../../components/case/ReuseTable.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import creationPoster from './img/factorial-surveys/creation-poster.webp';
@@ -53,8 +54,26 @@ import resultsImg from './img/factorial-surveys/results.webp';
 </CaseSection>
 
 <CaseSection id="problem" label="The problem" title="[ONE SENTENCE THAT SAYS THE PROBLEM]" tone="tint">
-  <p><Placeholder>[HOW HR TEAMS CREATED SURVEYS BEFORE]</Placeholder></p>
-  <p><Placeholder>[WHAT WENT WRONG WITH IT, AND FOR WHOM]</Placeholder></p>
+  <Stories stories={[
+    {
+      who: 'Creation · HR',
+      title: 'A blank page, every time.',
+      before: 'HR built every survey by hand in an old structure. No templates, no standard HR structures to start from, and no advice on shaping a survey around what it’s for.',
+      now: 'HR tells One what the survey is for. One proposes a structure that fits that purpose, and HR edits it before publishing.',
+    },
+    {
+      who: 'Answering · Employees',
+      title: 'Answered, then gone.',
+      before: 'Employees filled in a survey and never saw it again, neither the results nor their own answers. They could only answer in the company’s language.',
+      now: 'Their answers are saved on their profile, anonymous ones too, and only they can see them. Every survey they’ve taken part in stays in one place. They can answer in their own language, on mobile as well as desktop.',
+    },
+    {
+      who: 'Analytics · HR',
+      title: 'Rows, not answers.',
+      before: 'HR got a table with one row per response and a few totals for the whole survey. A recurring survey was split into separate runs, so it couldn’t be read as one.',
+      now: 'Responses are grouped by question, with results shown to suit each question type. Every run of a recurring survey is compiled together, for all time or a chosen period, which more than 300 companies worldwide had asked for. Filters by department, location and more can show how each team is doing.',
+    },
+  ]} />
 </CaseSection>
 
 <CaseSection id="work" label="The work" title="[ONE SENTENCE THAT SAYS THE POINT OF THE THREE FLOWS]">

@@ -115,3 +115,8 @@ Feeds the `/how-i-built-this` page. Keep it honest and specific.
 - New `StepScreens` component: six steps on the left (number, serif title, description for the open step), and on the right the matching 2x screenshot from the prototype, which fades in (450ms, no fade under reduced motion). The screen is sticky so it stays in view, on top on small screens. Steps are real buttons with `aria-pressed`. Without JS every description shows, with the first screen. Not copied from the reference: no pinned scroll and no "1A–1G" labels.
 - New band "Creating with One" holds the steps and, under them, the With One / Without One recordings. Bands re-alternated so no two tints touch.
 - The six step titles and descriptions are Claude's drafts from what the prototype does, waiting for Ricardo's approval.
+
+**Mini user stories (Ricardo)**
+- Before anything else on the case, Ricardo asked for a short, catchy story per flow showing each user's goals and pains. He wrote the pains; Claude drafted three before/now cards and asked two questions instead of guessing (do employees now see results? was mobile shipped?). Ricardo answered: their own answers are now stored on their profile, anonymous ones too and visible only to them; mobile shipped; recurrent surveys are compiled together for all-time or a chosen period, a request from 300+ companies worldwide; filters show how teams do by department or location. He chose "companies" over "tenants".
+- Employee results are kept out of the "now" side, since Ricardo didn't say employees can see them.
+- New `Stories` component (who, serif title, Before / Now) placed in "The problem", replacing its two placeholders.
