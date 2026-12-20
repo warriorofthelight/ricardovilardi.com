@@ -103,3 +103,9 @@ Feeds the `/how-i-built-this` page. Keep it honest and specific.
 - On the page it loops muted while on screen and pauses off screen. A play/pause button (44px, nested 14px corner) is always there. Under reduced motion it doesn't autoplay and shows the poster (the chat proposing the survey structure).
 - The sidebar user in the file is "Alicia Keys" with her photo. Claude replaced it with a fictional "Jordan Lee" and an initials avatar in the video and in the data exploration still. The Figma file is unchanged.
 - Bug fixed on the way: the work rows alternated with `:nth-child`, which broke once a component added a `<script>`; now `:nth-of-type`.
+
+## 2026-12-20 — Creating a survey with and without One
+
+- Ricardo shared his interactive prototype (a Claude artifact, "Surveys — End-to-end prototype", fictional "Acme" company and data) and asked for recordings of creating a survey with One and without it.
+- Claude drove the prototype with Playwright (scripted clicks and typing, a drawn cursor, the prototype's demo bar and guide hidden) and captured it frame by frame through Chrome's screencast, then encoded with ffmpeg: with One 30s / 1 MB, without One 39s / 1.1 MB, 1440×900, muted. Typing speed is the same in both, and the lengths come from this script, not from user timing, so the page doesn't claim a time saving.
+- New `CompareVideos` component: a two-button switch (With One / Without One), one video, play/pause always visible, plays only on screen, no autoplay under reduced motion. Caption left as a placeholder: the prototype is a rebuild, not the handoff file, and the page should say so in Ricardo's words.

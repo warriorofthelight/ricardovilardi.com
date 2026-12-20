@@ -16,11 +16,16 @@ coverAlt: "Survey editor with the One chat open on the right. One has created th
 import CaseSection from '../../components/case/CaseSection.astro';
 import WorkBlock from '../../components/case/WorkBlock.astro';
 import Decision from '../../components/case/Decision.astro';
+import CompareVideos from '../../components/case/CompareVideos.astro';
 import ReuseTable from '../../components/case/ReuseTable.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import creationPoster from './img/factorial-surveys/creation-poster.webp';
 import creationVideo from './img/factorial-surveys/creation-flow.mp4';
 import answerImg from './img/factorial-surveys/answer.webp';
+import withOne from './img/factorial-surveys/create-with-one.mp4';
+import withOnePoster from './img/factorial-surveys/create-with-one-poster.webp';
+import withoutOne from './img/factorial-surveys/create-without-one.mp4';
+import withoutOnePoster from './img/factorial-surveys/create-without-one-poster.webp';
 import resultsImg from './img/factorial-surveys/results.webp';
 
 {/*
@@ -70,6 +75,13 @@ import resultsImg from './img/factorial-surveys/results.webp';
       points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
     />
   </div>
+  <CompareVideos
+    clips={[
+      { label: 'With One', src: withOne, poster: withOnePoster, alt: 'Screen recording: the HR admin creates a survey, opens One, answers four questions in the chat and accepts the proposed structure. One drafts the sections and questions, and the survey opens in the editor.' },
+      { label: 'Without One', src: withoutOne, poster: withoutOnePoster, alt: 'Screen recording: the HR admin creates a survey and adds three questions by hand, a single choice question with five options, a rating question and a text question.' },
+    ]}
+    caption="[CAPTION: WHAT THIS PROTOTYPE IS AND HOW IT RELATES TO THE HANDOFF]"
+  />
 </CaseSection>
 
 <CaseSection id="decisions" label="Key decisions" title="[ONE SENTENCE THAT SAYS WHAT THE DECISIONS HAVE IN COMMON]" tone="tint">
