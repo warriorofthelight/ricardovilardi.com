@@ -120,3 +120,11 @@ Feeds the `/how-i-built-this` page. Keep it honest and specific.
 - Before anything else on the case, Ricardo asked for a short, catchy story per flow showing each user's goals and pains. He wrote the pains; Claude drafted three before/now cards and asked two questions instead of guessing (do employees now see results? was mobile shipped?). Ricardo answered: their own answers are now stored on their profile, anonymous ones too and visible only to them; mobile shipped; recurrent surveys are compiled together for all-time or a chosen period, a request from 300+ companies worldwide; filters show how teams do by department or location. He chose "companies" over "tenants".
 - Employee results are kept out of the "now" side, since Ricardo didn't say employees can see them.
 - New `Stories` component (who, serif title, Before / Now) placed in "The problem", replacing its two placeholders.
+
+**Restructure (Ricardo)**
+- Team filled in from Ricardo: Andres Sucre (Project Manager), Beatriz Domínguez (Senior Engineering Manager), Rubén Moya Rodríguez (Senior+ AI Software Engineer).
+- "What shipped" written from what Ricardo gave: launch with One in Oct 2025, the three flows, 300+ companies asking for compiled recurring surveys, and the existing "no adoption numbers" note (now also naming the prototype as a source).
+- "The problem" heading is the label alone: the three stories carry the point. `CaseSection` title is now optional.
+- "The work" band removed with its three Figma screens and the Figma-made video; each flow is now told step by step instead.
+- Two new step blocks built the same way as "Creating with One": Answering (6 steps, one of them a phone screenshot at 390px from the prototype's own mobile layout) and Analytics (5 steps). Section sentences and step copy drafted by Claude on Ricardo's request.
+- Reuse: the rows are Surveys' own patterns, marked Shipped; the Performance reviews and Inventory requests cells stay placeholders because the handoff file's plan isn't available to Claude (not in the Figma file's layers or the prototype).

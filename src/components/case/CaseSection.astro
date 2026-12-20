@@ -4,7 +4,7 @@ import Text from '../Text.astro';
 interface Props {
   id: string;
   label: string;
-  title: string;
+  title?: string; // optional: "Label." alone when the content says the point
   tone?: 'white' | 'tint' | 'ink';
 }
 const { id, label, title, tone = 'white' } = Astro.props;
@@ -12,7 +12,7 @@ const cls = { white: 'band', tint: 'band band--tint', ink: 'band band--ink' }[to
 ---
 <section class={cls} aria-labelledby={id}>
   <div class="container section">
-    <h2 id={id}><span class="section__label">{label}.</span> <Text value={title} /></h2>
+    <h2 id={id}><span class="section__label">{label}.</span>{title && <> <Text value={title} /></>}</h2>
     <div class="prose">
       <slot />
     </div>

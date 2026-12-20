@@ -4,7 +4,7 @@ company: Factorial
 summary: "Launched in October 2025 as one of the three launch capabilities of One, Factorial's AI agent. I left before launch; the screens are my final handoff and the live product differs in places."
 role: Senior Product Designer. Owned all three flows.
 timeline: Mar–Nov 2025
-team: "[PM, ENGINEERS, RESEARCHER]"
+team: "Andres Sucre, Project Manager. Beatriz Domínguez, Senior Engineering Manager. Rubén Moya Rodríguez, Senior+ AI Software Engineer."
 status: Launched Oct 2025
 links:
   - { label: Help center, href: "https://help.factorialhr.com/en_US/surveys-enps/how-to-use-the-surveys-functionality" }
@@ -14,16 +14,13 @@ cover: ./img/factorial-surveys/cover.webp
 coverAlt: "Survey editor with the One chat open on the right. One has created the sections and the single choice, multiple choice and rating questions, and the editor shows the first section, Access to Opportunities."
 ---
 import CaseSection from '../../components/case/CaseSection.astro';
-import WorkBlock from '../../components/case/WorkBlock.astro';
+import Figures from '../../components/case/Figures.astro';
 import Decision from '../../components/case/Decision.astro';
 import CompareVideos from '../../components/case/CompareVideos.astro';
 import StepScreens from '../../components/case/StepScreens.astro';
 import Stories from '../../components/case/Stories.astro';
 import ReuseTable from '../../components/case/ReuseTable.astro';
 import Placeholder from '../../components/Placeholder.astro';
-import creationPoster from './img/factorial-surveys/creation-poster.webp';
-import creationVideo from './img/factorial-surveys/creation-flow.mp4';
-import answerImg from './img/factorial-surveys/answer.webp';
 import withOne from './img/factorial-surveys/create-with-one.mp4';
 import withOnePoster from './img/factorial-surveys/create-with-one-poster.webp';
 import withoutOne from './img/factorial-surveys/create-without-one.mp4';
@@ -34,26 +31,45 @@ import step3 from './img/factorial-surveys/steps/3-answer.webp';
 import step4 from './img/factorial-surveys/steps/4-structure.webp';
 import step5 from './img/factorial-surveys/steps/5-build.webp';
 import step6 from './img/factorial-surveys/steps/6-edit.webp';
-import resultsImg from './img/factorial-surveys/results.webp';
+import a1 from './img/factorial-surveys/steps/a1-inbox.webp';
+import a2 from './img/factorial-surveys/steps/a2-question.webp';
+import a3 from './img/factorial-surveys/steps/a3-language.webp';
+import a4 from './img/factorial-surveys/steps/a4-mobile.webp';
+import a5 from './img/factorial-surveys/steps/a5-sent.webp';
+import a6 from './img/factorial-surveys/steps/a6-mysurveys.webp';
+import b1 from './img/factorial-surveys/steps/b1-overview.webp';
+import b2 from './img/factorial-surveys/steps/b2-types.webp';
+import b3 from './img/factorial-surveys/steps/b3-cycles.webp';
+import b4 from './img/factorial-surveys/steps/b4-filters.webp';
+import b5 from './img/factorial-surveys/steps/b5-responses.webp';
 
 {/*
   Content rules for this page (CLAUDE.md):
   - Factorial gave permission to show screens (2026-12-19). Screens come from Ricardo's
-    Figma file "Surveys Q3" (handoff prototype). The "Mys surveys" typo is fixed in answer.webp.
-    Flow names follow the file's three sections. Sample data in the file is fictional.
+    Figma file "Surveys Q3" (cover) and his interactive prototype (steps and recordings,
+    fictional "Acme" data). The "Alicia Keys" sample user is replaced in any Figma export.
   - Never claim "first AI feature at Factorial". No adoption metrics.
   - Ricardo left before launch: screens are his final handoff; the live product differs.
   - The reuse table is a reconstruction; keep its caption word for word.
   - No invented facts: missing ones stay as [BRACKETED] placeholders.
 */}
 
-<CaseSection id="shipped" label="What shipped" title="[ONE SENTENCE: WHAT SHIPPED]">
-  <p>Surveys launched publicly in October 2025 as one of the three launch capabilities of One, Factorial's AI agent.</p>
-  <p>There are no adoption numbers here: I left Factorial before launch, so I don't have them. The screens on this page are my final handoff, and the live product differs in places.</p>
-  <p><Placeholder>[WHAT THE THREE FLOWS LET HR TEAMS AND EMPLOYEES DO, IN ONE OR TWO SENTENCES]</Placeholder></p>
+<CaseSection id="shipped" label="What shipped" title="Three flows, launched with One in October 2025.">
+  <Figures items={[
+    { value: 'Oct 2025', label: 'launched as one of the three launch capabilities of One, Factorial’s AI agent' },
+    { value: '300+', label: 'companies had asked for recurring surveys compiled together' },
+  ]} />
+
+  <ul>
+    <li>Creation: HR describes the survey to One, which proposes a structure that fits its purpose and drafts it in the editor.</li>
+    <li>Answering: one question at a time, in the employee’s own language, on desktop and mobile. Their answers stay on their profile, visible only to them, anonymous ones too.</li>
+    <li>Analytics: results grouped by question type, every run of a recurring survey compiled together, and filters by team and workplace.</li>
+  </ul>
+
+  <p>There are no adoption numbers here: I left Factorial before launch, so I don’t have them. The screens on this page come from my final handoff and a prototype rebuilt from it, and the live product differs in places.</p>
 </CaseSection>
 
-<CaseSection id="problem" label="The problem" title="[ONE SENTENCE THAT SAYS THE PROBLEM]" tone="tint">
+<CaseSection id="problem" label="The problem" tone="tint">
   <Stories stories={[
     {
       who: 'Creation · HR',
@@ -76,34 +92,7 @@ import resultsImg from './img/factorial-surveys/results.webp';
   ]} />
 </CaseSection>
 
-<CaseSection id="work" label="The work" title="[ONE SENTENCE THAT SAYS THE POINT OF THE THREE FLOWS]">
-  <div>
-    <WorkBlock
-      title="Creation, for HR admins"
-      media="[FLOW 1 SCREENSHOT FROM FIGMA]"
-      image={creationPoster}
-      video={creationVideo}
-      alt="Screen recording of the creation flow, made from the Figma prototype. From the surveys list, the HR admin opens One, answers its questions about who the survey is for and what it should measure, and accepts the proposed structure. One then creates the sections and questions, and the survey opens in the editor."
-      points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
-    />
-    <WorkBlock
-      title="Answering, for employees"
-      media="[FLOW 2 SCREENSHOT FROM FIGMA]"
-      image={answerImg}
-      alt="An employee answering a survey. A questionnaire outline on the left, one single choice question in the centre with a Continue button, an Anonymous label at the top, and progress at 3 of 7 at the bottom."
-      points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
-    />
-    <WorkBlock
-      title="Data exploration, for HR and managers"
-      media="[FLOW 3 SCREENSHOT FROM FIGMA]"
-      image={resultsImg}
-      alt="Responses tab of an active monthly survey. Filters for team, workplace, legal entity and manager, and a table with one row per participant showing status and answers to each question."
-      points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
-    />
-  </div>
-</CaseSection>
-
-<CaseSection id="with-one" label="Creating with One" title="[ONE SENTENCE THAT SAYS THE POINT OF CREATING WITH ONE]" tone="tint">
+<CaseSection id="with-one" label="Creating with One" title="From a purpose to a draft in one conversation.">
   <StepScreens
     label="Steps to create a survey with One"
     steps={[
@@ -124,7 +113,34 @@ import resultsImg from './img/factorial-surveys/results.webp';
   />
 </CaseSection>
 
-<CaseSection id="decisions" label="Key decisions" title="[ONE SENTENCE THAT SAYS WHAT THE DECISIONS HAVE IN COMMON]">
+<CaseSection id="answering" label="Answering" title="One question at a time, in your own language, on any device." tone="tint">
+  <StepScreens
+    label="Steps to answer a survey"
+    steps={[
+      { title: 'A request in the inbox', text: 'The survey arrives as a request in the employee’s inbox, with its due date.', image: a1, alt: 'Employee inbox with one active request: the survey Professional Development Pulse, pending to answer, with its due date.' },
+      { title: 'One question at a time', text: 'Each question gets the whole screen. Progress saves as they go, and the anonymous label stays in view.', image: a2, alt: 'A single choice question on its own screen, with the questionnaire outline on the left, an Anonymous label, and progress at 1 of 5 answered.' },
+      { title: 'In their own language', text: 'Employees can answer in their own language, not only the company’s.', image: a3, alt: 'The same question with the language set to Spanish, so the question, options and buttons are in Spanish.' },
+      { title: 'On mobile too', text: 'The same flow works on a phone, designed mobile-first.', image: a4, alt: 'The question on a phone screen: the anonymous label at the top, the options as large rows and a Continue button.' },
+      { title: 'Sent, and private', text: 'When they send it, the survey tells them who can see what. In an anonymous survey, HR only sees results for groups.', image: a5, alt: 'Confirmation screen: Thanks, your answers were sent. Your answers are anonymous, and HR only sees results for groups of at least 3 people.' },
+      { title: 'Every survey in one place', text: 'My surveys lists every survey they’ve taken part in. Their answers stay on their profile, visible only to them.', image: a6, alt: 'My surveys page listing the survey as Completed with its date.' },
+    ]}
+  />
+</CaseSection>
+
+<CaseSection id="analytics" label="Analytics" title="Results by question, across every run of a survey.">
+  <StepScreens
+    label="Steps to explore results"
+    steps={[
+      { title: 'Results by question', text: 'The overview opens with participation, time to complete and privacy, then a card for every question.', image: b1, alt: 'Survey overview: participation, time to complete, privacy and participation by cycle at the top, then a bar chart for the first question.' },
+      { title: 'A view for each question type', text: 'Choice questions show bars, ratings an average, numbers a range, and open answers an AI summary with the latest comments.', image: b2, alt: 'Question cards for a rating question with its average, a numeric question with average, median and range, and a text question with an AI summary and recent comments.' },
+      { title: 'Every run of a recurring survey', text: 'A recurring survey is read as one. HR steps between runs and compares participation across them.', image: b3, alt: 'The overview showing an earlier monthly run, with participation by cycle for the last four months.' },
+      { title: 'Filters by team and workplace', text: 'Filters show how each group is doing, by department, location and more.', image: b4, alt: 'Filter panel open on the overview, with Team selected and Development checked.' },
+      { title: 'Every answer, when needed', text: 'The Responses tab still lists each answer, without names in anonymous surveys.', image: b5, alt: 'Responses tab: a table with one row per anonymous respondent and their answer to each question.' },
+    ]}
+  />
+</CaseSection>
+
+<CaseSection id="decisions" label="Key decisions" title="[ONE SENTENCE THAT SAYS WHAT THE DECISIONS HAVE IN COMMON]" tone="tint">
   <Decision
     question="[DECISION 1: THE QUESTION]"
     options="[OPTIONS CONSIDERED]"
@@ -145,13 +161,15 @@ import resultsImg from './img/factorial-surveys/results.webp';
   />
 </CaseSection>
 
-<CaseSection id="reuse" label="Reuse" title="[ONE SENTENCE ON HOW THE SURVEY PATTERNS CARRY OVER]" tone="tint">
+<CaseSection id="reuse" label="Reuse" title="The survey patterns were planned for other HR flows.">
   <ReuseTable
-    columns={['Part', 'Surveys', 'Performance reviews', 'Inventory requests']}
+    columns={['Pattern', 'Surveys', 'Performance reviews', 'Inventory requests']}
     rows={[
-      { part: '[PART 1]', cells: ['[STATUS]', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
-      { part: '[PART 2]', cells: ['[STATUS]', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
-      { part: '[PART 3]', cells: ['[STATUS]', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
+      { part: 'Create with One: from a purpose to a draft', cells: ['Shipped', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
+      { part: 'Editor with sections and question types', cells: ['Shipped', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
+      { part: 'Answering one question at a time', cells: ['Shipped', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
+      { part: 'Results by question type', cells: ['Shipped', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
+      { part: 'Recurring cycles and filters', cells: ['Shipped', '[REUSE OR ADAPT]', '[REUSE OR ADAPT]'] },
     ]}
     caption="Reconstructed in December 2026 from my final handoff file. 'Reuse' and 'Adapt' show the plan, not what Factorial built after I left."
   />
