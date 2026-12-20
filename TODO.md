@@ -36,3 +36,6 @@
 - [ ] Three key decisions: question, options, chosen, why.
 - [ ] Reuse table rows from the handoff file.
 - [ ] Two lessons for "What I'd do differently".
+- [ ] Approve or rewrite the six "Creating with One" step titles and descriptions (Claude's drafts).
+- [ ] Caption for the prototype recordings and step screens (rebuilt prototype, not the handoff file).
+- [ ] Decide whether the Figma creation video stays now that the step block exists.

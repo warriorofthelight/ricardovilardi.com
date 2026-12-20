@@ -17,6 +17,7 @@ import CaseSection from '../../components/case/CaseSection.astro';
 import WorkBlock from '../../components/case/WorkBlock.astro';
 import Decision from '../../components/case/Decision.astro';
 import CompareVideos from '../../components/case/CompareVideos.astro';
+import StepScreens from '../../components/case/StepScreens.astro';
 import ReuseTable from '../../components/case/ReuseTable.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import creationPoster from './img/factorial-surveys/creation-poster.webp';
@@ -26,6 +27,12 @@ import withOne from './img/factorial-surveys/create-with-one.mp4';
 import withOnePoster from './img/factorial-surveys/create-with-one-poster.webp';
 import withoutOne from './img/factorial-surveys/create-without-one.mp4';
 import withoutOnePoster from './img/factorial-surveys/create-without-one-poster.webp';
+import step1 from './img/factorial-surveys/steps/1-name.webp';
+import step2 from './img/factorial-surveys/steps/2-offer.webp';
+import step3 from './img/factorial-surveys/steps/3-answer.webp';
+import step4 from './img/factorial-surveys/steps/4-structure.webp';
+import step5 from './img/factorial-surveys/steps/5-build.webp';
+import step6 from './img/factorial-surveys/steps/6-edit.webp';
 import resultsImg from './img/factorial-surveys/results.webp';
 
 {/*
@@ -75,6 +82,20 @@ import resultsImg from './img/factorial-surveys/results.webp';
       points={['[THREE POINTS ON WHAT THIS FLOW DOES]']}
     />
   </div>
+</CaseSection>
+
+<CaseSection id="with-one" label="Creating with One" title="[ONE SENTENCE THAT SAYS THE POINT OF CREATING WITH ONE]" tone="tint">
+  <StepScreens
+    label="Steps to create a survey with One"
+    steps={[
+      { title: 'Name the survey', text: 'HR starts with a name and an optional description. Everything else can come later.', image: step1, alt: 'Create new survey dialog over the surveys list, with the name Professional development Q1 filled in.' },
+      { title: 'One offers to help', text: 'The empty survey opens in the editor. HR can add questions by hand, or start with One from the empty state or the prompt in the corner.', image: step2, alt: 'Empty survey editor with Add content and Create with One buttons, and a prompt in the corner: Creating a survey? Get started.' },
+      { title: 'Answer a few questions', text: 'One asks who the survey is for, what it should achieve, which topic it covers and how often it runs. HR types an answer or picks a suggestion.', image: step3, alt: 'One chat beside the editor. HR has answered who the survey is for, its purpose and its topic, and One asks how often it should run, with suggestions.' },
+      { title: 'Review the structure', text: 'Before building anything, One proposes the sections, the question types, the teams to invite and the recurrence, and waits for HR to confirm.', image: step4, alt: 'One proposes a draft structure with two topics, the teams to invite and a monthly recurrence, and asks whether to create the survey.' },
+      { title: 'One drafts the survey', text: 'One shows each step as it works: sections, choice questions, then descriptions and rating questions.', image: step5, alt: 'The editor loads while the chat, now docked on the right, ticks off creating sections and setting choice questions.' },
+      { title: 'Edit, then publish', text: 'The draft opens in the editor with participants and recurrence filled in from the chat. HR can change any question before publishing.', image: step6, alt: 'The drafted survey in the editor: a questionnaire outline with two sections and five questions, the first section open, and One summarising what it created.' },
+    ]}
+  />
   <CompareVideos
     clips={[
       { label: 'With One', src: withOne, poster: withOnePoster, alt: 'Screen recording: the HR admin creates a survey, opens One, answers four questions in the chat and accepts the proposed structure. One drafts the sections and questions, and the survey opens in the editor.' },
@@ -84,7 +105,7 @@ import resultsImg from './img/factorial-surveys/results.webp';
   />
 </CaseSection>
 
-<CaseSection id="decisions" label="Key decisions" title="[ONE SENTENCE THAT SAYS WHAT THE DECISIONS HAVE IN COMMON]" tone="tint">
+<CaseSection id="decisions" label="Key decisions" title="[ONE SENTENCE THAT SAYS WHAT THE DECISIONS HAVE IN COMMON]">
   <Decision
     question="[DECISION 1: THE QUESTION]"
     options="[OPTIONS CONSIDERED]"
@@ -105,7 +126,7 @@ import resultsImg from './img/factorial-surveys/results.webp';
   />
 </CaseSection>
 
-<CaseSection id="reuse" label="Reuse" title="[ONE SENTENCE ON HOW THE SURVEY PATTERNS CARRY OVER]">
+<CaseSection id="reuse" label="Reuse" title="[ONE SENTENCE ON HOW THE SURVEY PATTERNS CARRY OVER]" tone="tint">
   <ReuseTable
     columns={['Part', 'Surveys', 'Performance reviews', 'Inventory requests']}
     rows={[
