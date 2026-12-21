@@ -27,6 +27,7 @@
   --nav-name: clamp(20px, 5vw, 24px);  /* serif name in the nav */
   --nav-subtitle: 10px;   /* nav subtitle; Ricardo's exception to the 13px floor */
   --nav-fill: 20%;        /* nav panel fill opacity */
+  --nav-fill-open: 85%;   /* nav fill while the menu is open */
   --nav-blur: 48px;       /* nav panel background blur */
 
   /* ADDED (needs Ricardo's OK): red for visible bracketed placeholders.

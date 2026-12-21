@@ -108,6 +108,25 @@ const links = [
     syncThemeLabel();
   });
 
+  // Over a dark band, the 20% glass needs light text to keep 4.5:1.
+  const DARK = '.band--ink, .panel--ink, .site-footer';
+  let ticking = false;
+  const checkBackdrop = () => {
+    ticking = false;
+    if (!nav) return;
+    const r = nav.getBoundingClientRect();
+    const y = r.top + 36; // middle of the bar
+    const xs = [r.left + 12, r.left + r.width / 2, r.right - 12];
+    const overDark = xs.some((x) =>
+      document.elementsFromPoint(x, y).some((el) => !nav.contains(el) && el.closest(DARK)),
+    );
+    nav.toggleAttribute('data-over-dark', overDark);
+  };
+  const queueCheck = () => { if (!ticking) { ticking = true; requestAnimationFrame(checkBackdrop); } };
+  window.addEventListener('scroll', queueCheck, { passive: true });
+  window.addEventListener('resize', queueCheck);
+  checkBackdrop();
+
   document.addEventListener('pointerdown', (e) => {
     if (isOpen() && nav && !nav.contains(e.target as Node)) setOpen(false);
   });
@@ -140,6 +159,29 @@ const links = [
       0 4px 10px -4px rgb(17 18 20 / 0.08),
       0 28px 70px -28px rgb(17 18 20 / 0.22);
     overflow: hidden;
+  }
+
+  /* Open menu: more fill so page text doesn't show through the list. */
+  .rnav[data-open='true'] {
+    background: color-mix(in srgb, var(--surface-raised) var(--nav-fill-open), transparent);
+  }
+  /* Over a dark band: dark glass, light text, light menu button. */
+  .rnav[data-over-dark] {
+    --surface-raised: var(--surface-dark);
+    --ink: var(--on-dark);
+    --ink-2: var(--on-dark-2);
+    --muted: var(--on-dark-muted);
+    --tint: rgb(255 255 255 / 0.08);
+    --line: rgb(255 255 255 / 0.14);
+    --accent: var(--accent-on-dark);
+    --button-bg: var(--on-dark);
+    --button-fg: var(--ink-fixed);
+    --on-accent: var(--ink-fixed);
+    --nav-edge: rgb(255 255 255 / 0.1);
+    color: var(--ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rnav { transition: background-color 400ms var(--ease), box-shadow 400ms var(--ease); }
   }
 
   .rnav__bar {
