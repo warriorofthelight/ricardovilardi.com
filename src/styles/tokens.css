@@ -25,6 +25,8 @@
   --button-fg: #FFFFFF;
   --nav-edge: rgb(17 18 20 / 0.05);
   --nav-name: clamp(20px, 5vw, 24px);  /* serif name in the nav */
+  --nav-fill: 20%;        /* nav panel fill opacity */
+  --nav-blur: 48px;       /* nav panel background blur */
 
   /* ADDED (needs Ricardo's OK): red for visible bracketed placeholders.
      #B3261E on #FDECEA is ~6:1. Dev-only styling; must be gone before sharing widely. */
