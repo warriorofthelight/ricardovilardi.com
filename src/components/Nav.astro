@@ -17,7 +17,10 @@ const links = [
     <div class="rnav__bar">
       <a class="rnav__name" href="/">
         <Image class="rnav__avatar" src={avatar} alt="" width={48} height={48} densities={[1, 2]} format="webp" loading="eager" />
-        <span>Ricardo Vilardi</span>
+        <span class="rnav__id">
+          <span class="rnav__title">Ricardo Vilardi</span>
+          <span class="rnav__subtitle">Product Designer &amp; Wayfinder</span>
+        </span>
       </a>
       <div class="rnav__actions">
       <button class="rnav__theme" type="button" aria-label="Switch to dark mode" data-theme-toggle>
@@ -160,6 +163,20 @@ const links = [
     white-space: nowrap;
     color: var(--ink);
     text-decoration: none;
+  }
+
+  .rnav__id { display: grid; gap: 4px; min-width: 0; }
+  .rnav__title { line-height: 1; }
+  /* Subtitle: Inter, grey, uppercase, 10px (Ricardo's call; below the 13px caption floor). */
+  .rnav__subtitle {
+    font-family: var(--font-body);
+    font-size: var(--nav-subtitle);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: normal;
   }
 
   /* Avatar and menu button share one shape: 48px, nested radius. */
